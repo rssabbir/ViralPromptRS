@@ -1,18 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="en" dir="ltr" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PromptMotion Studio — Free AI Prompt Enhancer & Browser Video Creator</title>
-    <meta name="description" content="Create cinematic AI video prompts, composite custom character photos (Hero, Heroine, Side Character), and render downloadable Shorts/Reels/YouTube videos directly in your browser for free.">
+    <meta name="description" content="Enhance prompts with viral ideas, add Hero, Heroine & Side Character photos, preview multilingual voices, save your project history, and render animated videos directly in your browser.">
 
-    <!-- Google Fonts: Inter, Hind Siliguri (Bengali), Noto Sans Devanagari (Hindi), Cairo (Arabic) -->
+    <!-- Google AdSense Verification Script Slot (Replace ca-pub-XXXXXXXXXXXXXXXX after approval) -->
+    <!--
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    -->
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -24,15 +28,10 @@
                     },
                     colors: {
                         studio: {
-                            950: '#050814',
-                            900: '#0b1021',
-                            800: '#131a33',
-                            700: '#1f294d'
-                        },
-                        accent: {
-                            cyan: '#06b6d4',
-                            violet: '#8b5cf6',
-                            fuchsia: '#d946ef'
+                            950: '#040712',
+                            900: '#0b1024',
+                            800: '#131a36',
+                            700: '#1e2850'
                         }
                     }
                 }
@@ -41,31 +40,27 @@
     </script>
 
     <style>
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #050814; }
-        ::-webkit-scrollbar-thumb { background: #1f294d; border-radius: 9999px; }
+        ::-webkit-scrollbar-track { background: #040712; }
+        ::-webkit-scrollbar-thumb { background: #1e2850; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #334155; }
 
-        /* Ambient studio background glow */
         body {
-            background-color: #050814;
+            background-color: #040712;
             background-image:
-                radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 40%),
-                radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 50% 90%, rgba(217, 70, 239, 0.08) 0%, transparent 45%);
+                radial-gradient(circle at 12% 8%, rgba(139, 92, 246, 0.16) 0%, transparent 40%),
+                radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 92%, rgba(217, 70, 239, 0.08) 0%, transparent 45%);
             background-attachment: fixed;
         }
 
-        /* Glassmorphism cards */
         .glass {
-            background: rgba(11, 16, 33, 0.78);
+            background: rgba(11, 16, 36, 0.78);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(148, 163, 184, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.14);
         }
 
-        /* Subtle ad placeholder stripe pattern */
         .ad-slot {
             background-image: repeating-linear-gradient(
                 45deg,
@@ -76,7 +71,6 @@
             );
         }
 
-        /* RTL adjustments */
         [dir="rtl"] .font-sans {
             font-family: 'Cairo', 'Inter', sans-serif;
         }
@@ -92,7 +86,7 @@
         </div>
     </div>
 
-    <!-- Header -->
+    <!-- Header Navigation -->
     <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 md:h-20 gap-3">
@@ -108,159 +102,130 @@
                             Prompt<span class="bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">Motion</span>
                             <span class="hidden sm:inline text-slate-400 font-semibold text-sm ms-1">Studio</span>
                         </span>
-                        <span data-i18n="tagline" class="text-[11px] text-slate-400 block mt-0.5">Free AI Prompt & Video Studio</span>
+                        <span data-i18n="tagline" class="text-[11px] text-slate-400 block mt-0.5">Free AI Prompt &amp; Video Studio</span>
                     </div>
                 </a>
 
-                <!-- Right Controls: Nav + Language Selector -->
+                <!-- Right Controls: Nav, Language, Auth -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-300">
+                    <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-300">
+                        <a href="#demos" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/70 transition-colors" data-i18n="navDemos">Demos</a>
+                        <a href="#historySection" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/70 transition-colors" data-i18n="navHistory">My History</a>
                         <button onclick="openInfoModal('about')" data-i18n="navAbout" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/70 transition-colors">About</button>
-                        <button onclick="openInfoModal('privacy')" data-i18n="navPrivacy" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/70 transition-colors">Privacy</button>
-                        <button onclick="openInfoModal('terms')" data-i18n="navTerms" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/70 transition-colors">Terms</button>
-                        <button onclick="openInfoModal('contact')" data-i18n="navContact" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/70 transition-colors">Contact</button>
                     </nav>
 
-                    <!-- Language Selector -->
-                    <div class="relative">
-                        <label for="langSelect" class="sr-only">Language</label>
-                        <select id="langSelect" onchange="changeLanguage(this.value)"
-                            class="bg-studio-800 border border-slate-700 hover:border-cyan-500/60 focus:border-cyan-400 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-white outline-none cursor-pointer transition-colors">
-                            <option value="en">🌐 English</option>
-                            <option value="bn">🇧🇩 বাংলা</option>
-                            <option value="hi">🇮🇳 हिन्दी</option>
-                            <option value="ar">🇸🇦 العربية</option>
-                            <option value="es">🇪🇸 Español</option>
-                            <option value="fr">🇫🇷 Français</option>
-                        </select>
+                    <select id="langSelect" onchange="changeLanguage(this.value)"
+                        class="bg-studio-800 border border-slate-700 hover:border-cyan-500/60 focus:border-cyan-400 rounded-xl px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium text-white outline-none cursor-pointer transition-colors">
+                        <option value="en">🌐 English</option>
+                        <option value="bn">🇧🇩 বাংলা</option>
+                        <option value="hi">🇮🇳 हिन्दी</option>
+                        <option value="ar">🇸🇦 العربية</option>
+                        <option value="es">🇪🇸 Español</option>
+                        <option value="fr">🇫🇷 Français</option>
+                    </select>
+
+                    <!-- Auth Controls -->
+                    <div id="authGuestControls" class="flex items-center gap-2">
+                        <button onclick="openAuthModal('login')"
+                            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-violet-600/20 transition-all">
+                            <span data-i18n="loginBtn">Log In</span>
+                        </button>
+                    </div>
+                    <div id="authUserControls" class="hidden items-center gap-2">
+                        <div class="hidden sm:flex flex-col items-end leading-tight">
+                            <span id="userDisplayLabel" class="text-xs font-semibold text-cyan-300 max-w-[140px] truncate">Guest</span>
+                            <span id="userEmailSub" class="text-[10px] text-slate-400 max-w-[140px] truncate">Signed in</span>
+                        </div>
+                        <button onclick="handleLogout()"
+                            class="px-3 py-2 rounded-xl bg-studio-800 hover:bg-rose-600/80 border border-slate-700 text-xs font-medium text-slate-200 hover:text-white transition-colors">
+                            <span data-i18n="logoutBtn">Logout</span>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Studio Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 space-y-6">
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 space-y-8">
 
-        <!-- Header Leaderboard Ad Slot (728x90) -->
+        <!-- Header Ad Slot -->
         <div class="flex justify-center">
-            <div class="ad-slot w-full max-w-[728px] min-h-[82px] glass border border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+            <div class="ad-slot w-full max-w-[728px] min-h-[76px] glass border border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center p-3 text-center">
                 <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold" data-i18n="adLabel">Advertisement Space</span>
-                <span class="text-xs text-slate-600 mt-0.5">Responsive Leaderboard (728×90) — Replace with Google AdSense Code</span>
+                <span class="text-xs text-slate-600 mt-0.5">Responsive Leaderboard (728×90)</span>
             </div>
         </div>
 
-        <!-- Hero Heading -->
-        <section class="text-center max-w-3xl mx-auto py-2">
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-medium mb-3">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 <span data-i18n="heroBadge">100% Free • Runs in Browser • Zero API Keys Required</span>
             </div>
             <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                Enhance Prompts &amp; Create <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">AI-Style Videos</span> Instantly
+                Enhance Prompts &amp; Render <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Cinematic Videos</span>
             </h1>
             <p data-i18n="heroSubtitle" class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-                Upgrade your raw ideas into cinematic AI video prompts, add Hero, Heroine &amp; Side Character photos, and render downloadable videos with smooth motion and subtitles right in your browser.
+                Upgrade ideas with viral presets, cast Hero, Heroine &amp; Side Character photos, preview multilingual voices, save your project history, and export animated `.webm` videos directly from your browser.
             </p>
         </section>
 
-        <!-- Studio Workspace Grid -->
+        <!-- Studio Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- LEFT COLUMN: Prompt Enhancer, Characters & Studio Controls -->
+            <!-- LEFT COLUMN: Controls -->
             <div class="lg:col-span-7 space-y-6">
 
-                <!-- 1. Prompt Enhancer & Viral Ideas Card -->
+                <!-- 1. Prompt Enhancer -->
                 <section class="glass rounded-2xl p-5 sm:p-6 shadow-xl">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h2 class="text-lg font-bold text-white flex items-center gap-2">
                             <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-sm font-bold">1</span>
                             <span data-i18n="step1Title">Prompt Enhancer &amp; Ideas</span>
                         </h2>
-                        <span class="text-[11px] text-slate-400" data-i18n="step1Hint">Type an idea or pick a viral preset</span>
+                        <span class="text-[11px] text-slate-400" data-i18n="step1Hint">Write an idea or click Magic Enhance</span>
                     </div>
 
-                    <!-- Viral Idea Chips -->
                     <div class="mb-4">
                         <p class="text-xs font-medium text-slate-400 mb-2" data-i18n="viralIdeasLabel">Quick Viral Ideas:</p>
-                        <div id="viralChips" class="flex flex-wrap gap-2">
-                            <!-- Populated via JS -->
-                        </div>
+                        <div id="viralChips" class="flex flex-wrap gap-2"></div>
                     </div>
 
-                    <!-- Prompt Textarea -->
-                    <div class="relative">
-                        <textarea id="promptInput" rows="4"
-                            data-i18n-placeholder="promptPlaceholder"
-                            placeholder="Write your scene idea here... e.g., A lone hero standing on a rainy cyberpunk rooftop looking at a glowing city..."
-                            class="w-full bg-studio-950/90 border border-slate-700/80 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-500 outline-none transition-all resize-y"></textarea>
-                    </div>
+                    <textarea id="promptInput" rows="4"
+                        data-i18n-placeholder="promptPlaceholder"
+                        placeholder="Write your scene idea here... e.g., Rain-soaked neon street in Tokyo at midnight..."
+                        class="w-full bg-studio-950/90 border border-slate-700/80 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-500 outline-none transition-all resize-y"></textarea>
 
-                    <!-- Art Style & Action Buttons -->
-                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label for="artStyleSelect" class="block text-xs text-slate-400 mb-1.5" data-i18n="artStyleLabel">Art Style</label>
-                            <select id="artStyleSelect"
-                                class="w-full bg-studio-950 border border-slate-700 focus:border-violet-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none cursor-pointer">
-                                <option value="cinematic">🎬 Cinematic</option>
-                                <option value="anime">🌸 Anime</option>
-                                <option value="pixar">🧸 3D Pixar</option>
-                                <option value="realistic">📷 Realistic</option>
-                                <option value="cyberpunk">🌃 Cyberpunk</option>
-                                <option value="horror">🌑 Horror</option>
-                                <option value="vintage">🎞️ Vintage</option>
-                            </select>
-                        </div>
-
-                        <div class="flex items-end gap-2">
-                            <button onclick="enhancePrompt()"
-                                class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white text-sm font-semibold shadow-lg shadow-violet-600/25 transition-all active:scale-[0.98]">
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-                                </svg>
-                                <span data-i18n="enhanceBtn">Enhance Prompt</span>
-                            </button>
-                            <button onclick="copyPrompt()" title="Copy Prompt"
-                                class="py-2.5 px-3.5 rounded-xl bg-studio-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-medium transition-colors flex items-center gap-1.5">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                                </svg>
-                                <span data-i18n="copyBtn" class="hidden sm:inline">Copy</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Quick External AI Video Tool Links -->
-                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
-                        <span class="text-xs text-slate-400 me-1" data-i18n="openInLabel">Try prompt in:</span>
-                        <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"
-                            class="text-xs px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 transition-colors">
-                            Open Gemini ↗
-                        </a>
-                        <a href="https://klingai.com/" target="_blank" rel="noopener noreferrer"
-                            class="text-xs px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-slate-700 border border-slate-700 text-violet-300 transition-colors">
-                            Open Kling ↗
-                        </a>
-                        <a href="https://hailuoai.video/" target="_blank" rel="noopener noreferrer"
-                            class="text-xs px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-slate-700 border border-slate-700 text-fuchsia-300 transition-colors">
-                            Open Hailuo ↗
-                        </a>
+                    <div class="mt-4 flex flex-wrap gap-2.5">
+                        <button onclick="enhancePrompt()"
+                            class="flex-1 min-w-[160px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white text-sm font-semibold shadow-lg shadow-violet-600/25 transition-all active:scale-[0.98]">
+                            <span>✨</span>
+                            <span data-i18n="enhanceBtn">Magic Enhance</span>
+                        </button>
+                        <button onclick="copyPrompt()"
+                            class="py-2.5 px-4 rounded-xl bg-studio-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-medium transition-colors flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span data-i18n="copyBtn">Copy</span>
+                        </button>
                     </div>
                 </section>
 
-                <!-- 2. Character Photo Uploads (Hero, Heroine, Side Character) -->
+                <!-- 2. Character Photo Uploads -->
                 <section class="glass rounded-2xl p-5 sm:p-6 shadow-xl">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                         <h2 class="text-lg font-bold text-white flex items-center gap-2">
                             <span class="w-7 h-7 rounded-lg bg-violet-500/20 text-violet-400 flex items-center justify-center text-sm font-bold">2</span>
                             <span data-i18n="step2Title">Character Cast (Optional)</span>
                         </h2>
-                        <span class="text-[11px] text-slate-400" data-i18n="step2Hint">Upload photos to overlay in video</span>
+                        <span class="text-[11px] text-slate-400" data-i18n="step2Hint">Photos are composited locally with glowing frames</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <!-- Hero Card -->
-                        <div class="bg-studio-950/70 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2.5" id="card-hero">
+                        <!-- Hero -->
+                        <div class="bg-studio-950/75 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2.5">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-semibold text-cyan-300" data-i18n="charHero">Hero</span>
                                 <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
@@ -268,7 +233,7 @@
                                     <span data-i18n="includeLabel">Include</span>
                                 </label>
                             </div>
-                            <div class="relative aspect-square rounded-xl bg-studio-900 border border-dashed border-slate-700 overflow-hidden flex items-center justify-center group">
+                            <div class="relative aspect-square rounded-xl bg-studio-900 border border-dashed border-slate-700 overflow-hidden flex items-center justify-center">
                                 <img id="preview-hero" src="" alt="Hero" class="hidden w-full h-full object-cover">
                                 <label for="upload-hero" id="placeholder-hero" class="flex flex-col items-center justify-center text-center p-2 cursor-pointer text-slate-400 hover:text-cyan-300 transition-colors w-full h-full">
                                     <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -278,18 +243,14 @@
                                 </label>
                                 <input id="upload-hero" type="file" accept="image/*" class="hidden" onchange="handleCharacterUpload('hero', event)">
                                 <button id="clear-hero" onclick="clearCharacter('hero')" title="Remove"
-                                    class="hidden absolute top-1.5 end-1.5 p-1 rounded-lg bg-black/70 hover:bg-rose-600 text-white transition-colors">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                                    </svg>
-                                </button>
+                                    class="hidden absolute top-1.5 end-1.5 p-1 rounded-lg bg-black/75 hover:bg-rose-600 text-white transition-colors">✕</button>
                             </div>
                             <input id="name-hero" type="text" data-i18n-placeholder="charNamePlaceholder" placeholder="Character name"
                                 class="w-full bg-studio-900 border border-slate-800 focus:border-cyan-500 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 outline-none">
                         </div>
 
-                        <!-- Heroine Card -->
-                        <div class="bg-studio-950/70 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2.5" id="card-heroine">
+                        <!-- Heroine -->
+                        <div class="bg-studio-950/75 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2.5">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-semibold text-fuchsia-300" data-i18n="charHeroine">Heroine</span>
                                 <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
@@ -297,7 +258,7 @@
                                     <span data-i18n="includeLabel">Include</span>
                                 </label>
                             </div>
-                            <div class="relative aspect-square rounded-xl bg-studio-900 border border-dashed border-slate-700 overflow-hidden flex items-center justify-center group">
+                            <div class="relative aspect-square rounded-xl bg-studio-900 border border-dashed border-slate-700 overflow-hidden flex items-center justify-center">
                                 <img id="preview-heroine" src="" alt="Heroine" class="hidden w-full h-full object-cover">
                                 <label for="upload-heroine" id="placeholder-heroine" class="flex flex-col items-center justify-center text-center p-2 cursor-pointer text-slate-400 hover:text-fuchsia-300 transition-colors w-full h-full">
                                     <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -307,18 +268,14 @@
                                 </label>
                                 <input id="upload-heroine" type="file" accept="image/*" class="hidden" onchange="handleCharacterUpload('heroine', event)">
                                 <button id="clear-heroine" onclick="clearCharacter('heroine')" title="Remove"
-                                    class="hidden absolute top-1.5 end-1.5 p-1 rounded-lg bg-black/70 hover:bg-rose-600 text-white transition-colors">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                                    </svg>
-                                </button>
+                                    class="hidden absolute top-1.5 end-1.5 p-1 rounded-lg bg-black/75 hover:bg-rose-600 text-white transition-colors">✕</button>
                             </div>
                             <input id="name-heroine" type="text" data-i18n-placeholder="charNamePlaceholder" placeholder="Character name"
                                 class="w-full bg-studio-900 border border-slate-800 focus:border-fuchsia-500 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 outline-none">
                         </div>
 
-                        <!-- Side Character Card -->
-                        <div class="bg-studio-950/70 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2.5" id="card-side">
+                        <!-- Side Character -->
+                        <div class="bg-studio-950/75 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-2.5">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-semibold text-violet-300" data-i18n="charSide">Side Character</span>
                                 <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
@@ -326,7 +283,7 @@
                                     <span data-i18n="includeLabel">Include</span>
                                 </label>
                             </div>
-                            <div class="relative aspect-square rounded-xl bg-studio-900 border border-dashed border-slate-700 overflow-hidden flex items-center justify-center group">
+                            <div class="relative aspect-square rounded-xl bg-studio-900 border border-dashed border-slate-700 overflow-hidden flex items-center justify-center">
                                 <img id="preview-side" src="" alt="Side Character" class="hidden w-full h-full object-cover">
                                 <label for="upload-side" id="placeholder-side" class="flex flex-col items-center justify-center text-center p-2 cursor-pointer text-slate-400 hover:text-violet-300 transition-colors w-full h-full">
                                     <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -336,11 +293,7 @@
                                 </label>
                                 <input id="upload-side" type="file" accept="image/*" class="hidden" onchange="handleCharacterUpload('side', event)">
                                 <button id="clear-side" onclick="clearCharacter('side')" title="Remove"
-                                    class="hidden absolute top-1.5 end-1.5 p-1 rounded-lg bg-black/70 hover:bg-rose-600 text-white transition-colors">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                                    </svg>
-                                </button>
+                                    class="hidden absolute top-1.5 end-1.5 p-1 rounded-lg bg-black/75 hover:bg-rose-600 text-white transition-colors">✕</button>
                             </div>
                             <input id="name-side" type="text" data-i18n-placeholder="charNamePlaceholder" placeholder="Character name"
                                 class="w-full bg-studio-900 border border-slate-800 focus:border-violet-500 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 outline-none">
@@ -349,16 +302,16 @@
                 </section>
 
                 <!-- In-Content Ad Slot -->
-                <div class="ad-slot w-full min-h-[76px] glass border border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center p-3 text-center">
+                <div class="ad-slot w-full min-h-[72px] glass border border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center p-3 text-center">
                     <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold" data-i18n="adLabel">Advertisement Space</span>
                     <span class="text-xs text-slate-600 mt-0.5">In-Content Responsive Banner</span>
                 </div>
 
-                <!-- 3. Video Settings, Background & Voiceover Card -->
-                <section class="glass rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                <!-- 3. Studio Settings & Zero-Config Multilingual Voice -->
+                <section class="glass rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
                     <h2 class="text-lg font-bold text-white flex items-center gap-2">
                         <span class="w-7 h-7 rounded-lg bg-fuchsia-500/20 text-fuchsia-400 flex items-center justify-center text-sm font-bold">3</span>
-                        <span data-i18n="step3Title">Video Studio Settings</span>
+                        <span data-i18n="step3Title">Video &amp; Voice Studio</span>
                     </h2>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -369,66 +322,58 @@
                                 class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
                                 <option value="9:16">9:16 Shorts / Reels</option>
                                 <option value="16:9">16:9 YouTube</option>
+                                <option value="1:1">1:1 Square</option>
                             </select>
                         </div>
 
-                        <!-- Duration / Scenes -->
+                        <!-- Art Style -->
                         <div>
-                            <label for="durationSelect" class="block text-xs text-slate-400 mb-1.5" data-i18n="durationLabel">Duration / Scenes</label>
-                            <select id="durationSelect"
+                            <label for="artStyleSelect" class="block text-xs text-slate-400 mb-1.5" data-i18n="artStyleLabel">Art Style</label>
+                            <select id="artStyleSelect"
                                 class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
-                                <option value="1">1 Scene (5s)</option>
-                                <option value="2" selected>2 Scenes (10s)</option>
-                                <option value="3">3 Scenes (15s)</option>
+                                <option value="cinematic">🎬 Cinematic</option>
+                                <option value="cyberpunk">🌃 Cyberpunk</option>
+                                <option value="anime">🌸 Anime</option>
+                                <option value="moody">🌑 Moody</option>
                             </select>
                         </div>
 
-                        <!-- Motion Effect -->
+                        <!-- Duration Slider -->
                         <div>
-                            <label for="motionSelect" class="block text-xs text-slate-400 mb-1.5" data-i18n="motionLabel">Motion Effect</label>
-                            <select id="motionSelect"
-                                class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
-                                <option value="kenburns">Cinematic Ken Burns</option>
-                                <option value="zoomin">Zoom In</option>
-                                <option value="zoomout">Zoom Out</option>
-                                <option value="pan">Pan Left / Right</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Optional Custom Scene Background Upload -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 bg-studio-950/70 border border-slate-800 rounded-xl p-3.5">
-                        <div>
-                            <p class="text-xs font-semibold text-slate-200" data-i18n="bgUploadTitle">Custom Scene Background (Optional)</p>
-                            <p class="text-[11px] text-slate-500" data-i18n="bgUploadHint">Leave empty to use animated procedural AI-style backgrounds</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <label for="bgUploadInput" class="cursor-pointer px-3 py-1.5 rounded-lg bg-studio-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-cyan-300 transition-colors">
-                                <span data-i18n="bgUploadBtn">Upload Image</span>
-                            </label>
-                            <input id="bgUploadInput" type="file" accept="image/*" class="hidden" onchange="handleBgUpload(event)">
-                            <button id="clearBgBtn" onclick="clearBgImage()" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-950/80 hover:bg-rose-800 border border-rose-700/60 text-xs text-rose-200">
-                                ✕
-                            </button>
+                            <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+                                <span data-i18n="durationLabel">Duration</span>
+                                <span id="durationValue" class="text-cyan-300 font-semibold">15s</span>
+                            </div>
+                            <input id="durationSlider" type="range" min="10" max="30" value="15" step="1"
+                                oninput="document.getElementById('durationValue').textContent = this.value + 's'"
+                                class="w-full accent-cyan-400 mt-2 cursor-pointer">
                         </div>
                     </div>
 
                     <!-- Voiceover / Subtitles -->
                     <div class="space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <label for="subtitleInput" class="text-xs font-medium text-slate-300" data-i18n="subtitleLabel">Voiceover &amp; Subtitle Text (Optional)</label>
-                            <label class="inline-flex items-center gap-2 text-xs text-cyan-300 cursor-pointer">
-                                <input type="checkbox" id="enableTTS" checked class="accent-cyan-500 rounded">
-                                <span data-i18n="enableTtsLabel">Speak Narration</span>
-                            </label>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="subtitleInput" class="text-xs font-medium text-slate-300" data-i18n="subtitleLabel">Voiceover &amp; Subtitle Script</label>
+                            <div class="flex items-center gap-3">
+                                <label class="inline-flex items-center gap-1.5 text-xs text-cyan-300 cursor-pointer">
+                                    <input type="checkbox" id="enableTTS" checked class="accent-cyan-500 rounded">
+                                    <span data-i18n="enableTtsLabel">Auto Narration</span>
+                                </label>
+                                <button type="button" onclick="previewVoice()"
+                                    class="text-xs px-3 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-medium transition-colors flex items-center gap-1">
+                                    <span>🔊</span>
+                                    <span data-i18n="previewVoiceBtn">Preview Voice</span>
+                                </button>
+                            </div>
                         </div>
-                        <input id="subtitleInput" type="text"
+                        <textarea id="subtitleInput" rows="2"
                             data-i18n-placeholder="subtitlePlaceholder"
-                            placeholder="Optional caption/narration shown on video & spoken aloud..."
-                            class="w-full bg-studio-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none">
+                            placeholder="Write narration in English, বাংলা, हिन्दी, العربية, Español or Français..."
+                            class="w-full bg-studio-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none resize-y"></textarea>
+                        <p class="text-[11px] text-slate-500" data-i18n="voiceHint">Smart Voice Engine: Uses online TTS fallback when local device voices for Bengali/Hindi/etc. are missing.</p>
                     </div>
 
-                    <!-- Generate Video Button -->
+                    <!-- Generate Button -->
                     <button id="generateBtn" onclick="generateVideo()"
                         class="w-full flex items-center justify-center gap-2.5 py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 via-violet-600 to-fuchsia-600 hover:from-cyan-400 hover:via-violet-500 hover:to-fuchsia-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-violet-700/30 transition-all active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -440,35 +385,31 @@
                 </section>
             </div>
 
-            <!-- RIGHT COLUMN: Live Canvas Stage & Exported Video Preview -->
+            <!-- RIGHT COLUMN: Live Canvas & Export -->
             <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
-
                 <section class="glass rounded-2xl p-5 shadow-xl">
                     <div class="flex items-center justify-between mb-3">
                         <h2 class="text-sm font-bold text-white flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-                            <span data-i18n="previewTitle">Studio Preview</span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <span data-i18n="previewTitle">Live Studio Canvas</span>
                         </h2>
-                        <span id="statusBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-studio-800 text-slate-300 border border-slate-700" data-i18n="statusReady">Ready</span>
+                        <span id="statusBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-studio-800 text-slate-300 border border-slate-700" data-i18n="statusReady">Live Preview</span>
                     </div>
 
-                    <!-- Recording Progress Bar -->
                     <div id="progressWrap" class="hidden mb-3">
                         <div class="flex justify-between text-[11px] text-slate-400 mb-1">
                             <span data-i18n="renderingText">Rendering video in browser...</span>
                             <span id="progressPercent">0%</span>
                         </div>
                         <div class="w-full h-2 bg-studio-950 rounded-full overflow-hidden border border-slate-800">
-                            <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-fuchsia-500 transition-all duration-150"></div>
+                            <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-500 transition-all duration-100"></div>
                         </div>
                     </div>
 
-                    <!-- Canvas Stage -->
                     <div class="flex justify-center bg-studio-950 rounded-xl border border-slate-800 p-2 overflow-hidden">
-                        <canvas id="studioCanvas" width="720" height="1280" class="w-full max-w-[320px] rounded-lg shadow-2xl bg-black"></canvas>
+                        <canvas id="studioCanvas" width="720" height="1280" class="w-full max-w-[310px] rounded-lg shadow-2xl bg-black"></canvas>
                     </div>
 
-                    <!-- Exported Video Player (shown after recording finishes) -->
                     <div id="exportSection" class="hidden mt-4 pt-4 border-t border-slate-800 space-y-3">
                         <p class="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
                             <span>✓</span>
@@ -480,19 +421,107 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                             </svg>
-                            <span data-i18n="downloadBtn">Download Video</span>
+                            <span data-i18n="downloadBtn">Download Video (.webm)</span>
                         </a>
                     </div>
                 </section>
 
-                <!-- Below-Player Ad Slot -->
+                <!-- Below-Studio Ad Slot -->
                 <div class="ad-slot w-full min-h-[100px] glass border border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center p-4 text-center">
                     <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold" data-i18n="adLabel">Advertisement Space</span>
                     <span class="text-xs text-slate-600 mt-0.5">Below-Player Display Ad (336×280 / Responsive)</span>
                 </div>
-
             </div>
         </div>
+
+        <!-- DEMO VIDEO GALLERY -->
+        <section id="demos" class="space-y-4 pt-2">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="demoTitle">Interactive Demo Videos</h2>
+                    <p class="text-xs sm:text-sm text-slate-400" data-i18n="demoSubtitle">Hover or tap any card to watch a live animation, then load it into the studio in one click.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Demo Card 1 -->
+                <div class="glass rounded-2xl overflow-hidden border border-slate-800 hover:border-cyan-500/50 transition-all group flex flex-col">
+                    <div class="relative bg-studio-950 aspect-[16/10] overflow-hidden cursor-pointer">
+                        <canvas id="demoCanvas0" width="640" height="400" class="w-full h-full object-cover"></canvas>
+                        <span class="absolute top-3 start-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/70 border border-cyan-400/50 text-cyan-300">9:16 • CYBERPUNK</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Tokyo Neon Rain (9:16)</h3>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Rain-soaked Tokyo neon street with glowing reflections and dramatic slow zoom-in.</p>
+                        </div>
+                        <button onclick="useDemo(0)"
+                            class="w-full py-2 rounded-xl bg-studio-800 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400 text-xs font-semibold text-cyan-200 transition-colors">
+                            <span data-i18n="usePromptBtn">Use This Prompt</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Demo Card 2 -->
+                <div class="glass rounded-2xl overflow-hidden border border-slate-800 hover:border-violet-500/50 transition-all group flex flex-col">
+                    <div class="relative bg-studio-950 aspect-[16/10] overflow-hidden cursor-pointer">
+                        <canvas id="demoCanvas1" width="640" height="400" class="w-full h-full object-cover"></canvas>
+                        <span class="absolute top-3 start-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/70 border border-violet-400/50 text-violet-300">16:9 • CINEMATIC</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Cyberpunk Desert Journey (16:9)</h3>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Futuristic explorer crossing glowing violet dunes beneath twin horizons.</p>
+                        </div>
+                        <button onclick="useDemo(1)"
+                            class="w-full py-2 rounded-xl bg-studio-800 hover:bg-violet-500/20 border border-slate-700 hover:border-violet-400 text-xs font-semibold text-violet-200 transition-colors">
+                            <span data-i18n="usePromptBtn">Use This Prompt</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Demo Card 3 -->
+                <div class="glass rounded-2xl overflow-hidden border border-slate-800 hover:border-fuchsia-500/50 transition-all group flex flex-col">
+                    <div class="relative bg-studio-950 aspect-[16/10] overflow-hidden cursor-pointer">
+                        <canvas id="demoCanvas2" width="640" height="400" class="w-full h-full object-cover"></canvas>
+                        <span class="absolute top-3 start-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-black/70 border border-fuchsia-400/50 text-fuchsia-300">9:16 • বাংলা</span>
+                    </div>
+                    <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Bangla Motivational Short (9:16)</h3>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">স্বপ্ন পূরণের পথে থেমে যেও না—সিনেমাটিক সূর্যোদয় ও অনুপ্রেরণামূলক বাংলা ভয়েসওভার।</p>
+                        </div>
+                        <button onclick="useDemo(2)"
+                            class="w-full py-2 rounded-xl bg-studio-800 hover:bg-fuchsia-500/20 border border-slate-700 hover:border-fuchsia-400 text-xs font-semibold text-fuchsia-200 transition-colors">
+                            <span data-i18n="usePromptBtn">Use This Prompt</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MY HISTORY PANEL (Cloud Persistent via Firebase Firestore) -->
+        <section id="historySection" class="glass rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span>🗂️</span>
+                        <span data-i18n="historyTitle">My History</span>
+                    </h2>
+                    <p class="text-xs text-slate-400" data-i18n="historySubtitle">All your generated video projects are automatically saved to your account.</p>
+                </div>
+                <span id="historyCountBadge" class="text-xs px-3 py-1 rounded-full bg-studio-800 border border-slate-700 text-slate-300">0 items</span>
+            </div>
+
+            <div id="historyGuestNotice" class="text-center py-8 px-4 rounded-xl bg-studio-950/70 border border-dashed border-slate-700 space-y-3">
+                <p class="text-sm text-slate-300" data-i18n="historyLoginPrompt">Log in or continue as a Guest to save and restore your video projects across sessions.</p>
+                <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-xs font-semibold">
+                    <span data-i18n="loginBtn">Log In / Sign Up</span>
+                </button>
+            </div>
+
+            <div id="historyList" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -502,7 +531,7 @@
                 <div class="flex items-center gap-2">
                     <span class="font-bold text-white">Prompt<span class="text-cyan-400">Motion</span> Studio</span>
                     <span class="text-slate-600">|</span>
-                    <span data-i18n="footerCopy">© 2026 PromptMotion Studio. Free &amp; Open for Creators.</span>
+                    <span data-i18n="footerCopy">© 2026 PromptMotion Studio. Free for Creators Worldwide.</span>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-4">
                     <button onclick="openInfoModal('about')" data-i18n="navAbout" class="hover:text-white transition-colors">About Us</button>
@@ -514,337 +543,492 @@
         </div>
     </footer>
 
-    <!-- Info Modal (About, Privacy, Terms, Contact) -->
+    <!-- AUTH MODAL (Sign Up / Log In / Guest) -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md glass rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between p-5 border-b border-slate-800 bg-studio-900/95">
+                <h2 id="authModalTitle" class="text-lg font-bold text-white">Welcome to PromptMotion</h2>
+                <button onclick="closeAuthModal()" class="p-1.5 rounded-lg bg-studio-800 hover:bg-slate-700 text-slate-300 hover:text-white" aria-label="Close">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-studio-950 border border-slate-800">
+                    <button id="tabLogin" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Log In</button>
+                    <button id="tabSignup" onclick="setAuthMode('signup')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Sign Up</button>
+                </div>
+
+                <form id="authForm" onsubmit="submitAuthForm(event)" class="space-y-3">
+                    <input id="authEmail" type="email" required placeholder="Email address"
+                        class="w-full bg-studio-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    <input id="authPassword" type="password" required minlength="6" placeholder="Password (min 6 chars)"
+                        class="w-full bg-studio-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                    <p id="authError" class="hidden text-xs text-rose-400"></p>
+                    <button type="submit" id="authSubmitBtn"
+                        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white text-sm font-bold shadow-lg">
+                        Log In
+                    </button>
+                </form>
+
+                <div class="relative flex items-center py-1">
+                    <div class="flex-grow border-t border-slate-800"></div>
+                    <span class="px-3 text-[11px] text-slate-500">OR</span>
+                    <div class="flex-grow border-t border-slate-800"></div>
+                </div>
+
+                <button onclick="loginAsGuest()"
+                    class="w-full py-2.5 rounded-xl bg-studio-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition-colors">
+                    🚀 Continue as Demo Guest (Instant History)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFO MODAL (About / Privacy / Terms / Contact) -->
     <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="relative w-full max-w-xl max-h-[85vh] overflow-y-auto glass rounded-2xl border border-slate-700 shadow-2xl">
             <div class="sticky top-0 flex items-center justify-between p-5 border-b border-slate-800 bg-studio-900/95">
                 <h2 id="infoModalTitle" class="text-lg font-bold text-white">Info</h2>
-                <button onclick="closeInfoModal()" class="p-1.5 rounded-lg bg-studio-800 hover:bg-slate-700 text-slate-300 hover:text-white" aria-label="Close">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
+                <button onclick="closeInfoModal()" class="p-1.5 rounded-lg bg-studio-800 hover:bg-slate-700 text-slate-300 hover:text-white" aria-label="Close">✕</button>
             </div>
             <div id="infoModalBody" class="p-5 text-sm text-slate-300 leading-relaxed space-y-3"></div>
         </div>
     </div>
 
-    <script>
+    <!-- Hidden Audio Element for Zero-Config TTS Fallback -->
+    <audio id="ttsAudio" crossorigin="anonymous" class="hidden"></audio>
+
+    <!-- Firebase SDK + App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInWithCustomToken,
+            signInAnonymously,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            deleteDoc,
+            doc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
         // ============================================================
-        // 1. i18n TRANSLATIONS (Default: English, + BN, HI, AR, ES, FR)
+        // 1. FIREBASE INITIALIZATION (Auth + Firestore History)
+        // ============================================================
+        const appId = typeof __app_id !== "undefined" ? __app_id : "promptmotion-studio";
+        let firebaseConfig = null;
+        try {
+            if (typeof __firebase_config !== "undefined") {
+                firebaseConfig = JSON.parse(__firebase_config);
+            }
+        } catch (e) {
+            console.warn("Firebase config parse error:", e);
+        }
+
+        let app = null, auth = null, db = null;
+        let currentUser = null;
+        let historyUnsub = null;
+        let historyItems = [];
+
+        if (firebaseConfig) {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            // Auto-auth if custom token exists, else monitor state
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                updateAuthUI(user);
+                if (user) {
+                    subscribeHistory(user.uid);
+                } else {
+                    if (historyUnsub) { historyUnsub(); historyUnsub = null; }
+                    historyItems = [];
+                    renderHistoryList();
+                }
+            });
+
+            if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
+            }
+        }
+
+        function updateAuthUI(user) {
+            const guestEl = document.getElementById("authGuestControls");
+            const userEl = document.getElementById("authUserControls");
+            const noticeEl = document.getElementById("historyGuestNotice");
+            const listEl = document.getElementById("historyList");
+
+            if (user) {
+                guestEl.classList.add("hidden");
+                userEl.classList.remove("hidden");
+                userEl.classList.add("flex");
+                noticeEl.classList.add("hidden");
+                listEl.classList.remove("hidden");
+                listEl.classList.add("grid");
+
+                const label = user.email ? user.email.split("@")[0] : "Guest Creator";
+                document.getElementById("userDisplayLabel").textContent = label;
+                document.getElementById("userEmailSub").textContent = user.email || `ID: ${user.uid}`;
+            } else {
+                guestEl.classList.remove("hidden");
+                userEl.classList.add("hidden");
+                userEl.classList.remove("flex");
+                noticeEl.classList.remove("hidden");
+                listEl.classList.add("hidden");
+                listEl.classList.remove("grid");
+                document.getElementById("historyCountBadge").textContent = "0 items";
+            }
+        }
+
+        function subscribeHistory(uid) {
+            if (!db || !uid) return;
+            if (historyUnsub) historyUnsub();
+
+            // Strict Rule 1 path + Rule 2 no complex queries (sort in JS memory)
+            const colRef = collection(db, "artifacts", appId, "users", uid, "history");
+            historyUnsub = onSnapshot(colRef, (snapshot) => {
+                const items = [];
+                snapshot.forEach(docSnap => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                historyItems = items;
+                renderHistoryList();
+            }, (err) => {
+                console.warn("History snapshot error:", err);
+            });
+        }
+
+        async function saveProjectToHistory(payload) {
+            if (!db || !currentUser) return;
+            try {
+                const colRef = collection(db, "artifacts", appId, "users", currentUser.uid, "history");
+                await addDoc(colRef, {
+                    ...payload,
+                    createdAt: Date.now()
+                });
+            } catch (e) {
+                console.warn("Save history error:", e);
+            }
+        }
+
+        window.deleteHistoryItem = async function(id) {
+            if (!db || !currentUser || !id) return;
+            try {
+                await deleteDoc(doc(db, "artifacts", appId, "users", currentUser.uid, "history", id));
+                showToast("Removed from history");
+            } catch (e) {
+                showToast("Failed to delete", "warn");
+            }
+        };
+
+        window.loadHistoryItem = function(idx) {
+            const item = historyItems[idx];
+            if (!item) return;
+            document.getElementById("promptInput").value = item.prompt || "";
+            document.getElementById("subtitleInput").value = item.voiceover || "";
+            if (item.language) {
+                document.getElementById("langSelect").value = item.language;
+                changeLanguage(item.language);
+            }
+            if (item.artStyle) document.getElementById("artStyleSelect").value = item.artStyle;
+            if (item.aspectRatio) {
+                document.getElementById("aspectSelect").value = item.aspectRatio;
+                updateCanvasDimensions();
+            }
+            if (item.duration) {
+                document.getElementById("durationSlider").value = item.duration;
+                document.getElementById("durationValue").textContent = item.duration + "s";
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Project loaded into studio!");
+        };
+
+        function renderHistoryList() {
+            const listEl = document.getElementById("historyList");
+            document.getElementById("historyCountBadge").textContent = `${historyItems.length} item${historyItems.length === 1 ? "" : "s"}`;
+            if (historyItems.length === 0) {
+                listEl.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-slate-500">No projects saved yet. Generate your first video to save it here automatically!</div>`;
+                return;
+            }
+            listEl.innerHTML = historyItems.map((item, idx) => {
+                const dateStr = item.createdAt ? new Date(item.createdAt).toLocaleString() : "";
+                return `
+                    <div class="bg-studio-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-[10px]">
+                                <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 uppercase font-semibold">${item.artStyle || "cinematic"}</span>
+                                <span class="text-slate-500">${item.aspectRatio || "9:16"} • ${item.duration || 15}s • ${(item.language || "en").toUpperCase()}</span>
+                            </div>
+                            <p class="text-xs text-slate-200 line-clamp-2 font-medium">${escapeHtml(item.prompt || "Untitled scene")}</p>
+                            ${item.voiceover ? `<p class="text-[11px] text-amber-200/80 line-clamp-1">“${escapeHtml(item.voiceover)}”</p>` : ""}
+                            <p class="text-[10px] text-slate-500">${dateStr}</p>
+                        </div>
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-800/80">
+                            <button onclick="loadHistoryItem(${idx})" class="flex-1 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-xs font-semibold transition-colors">Load</button>
+                            <button onclick="deleteHistoryItem('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-semibold transition-colors">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+        }
+
+        // Auth Modal Actions
+        let authMode = "login";
+        window.openAuthModal = function(mode = "login") {
+            setAuthMode(mode);
+            document.getElementById("authError").classList.add("hidden");
+            const modal = document.getElementById("authModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        };
+        window.closeAuthModal = function() {
+            const modal = document.getElementById("authModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        };
+        window.setAuthMode = function(mode) {
+            authMode = mode;
+            const loginTab = document.getElementById("tabLogin");
+            const signupTab = document.getElementById("tabSignup");
+            const btn = document.getElementById("authSubmitBtn");
+            if (mode === "login") {
+                loginTab.className = "py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40";
+                signupTab.className = "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white";
+                btn.textContent = "Log In";
+            } else {
+                signupTab.className = "py-2 rounded-lg text-xs font-semibold bg-violet-500/20 text-violet-300 border border-violet-500/40";
+                loginTab.className = "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white";
+                btn.textContent = "Create Account";
+            }
+        };
+
+        window.submitAuthForm = async function(e) {
+            e.preventDefault();
+            if (!auth) {
+                showToast("Firebase unavailable in this preview.", "warn");
+                return;
+            }
+            const email = document.getElementById("authEmail").value.trim();
+            const pass = document.getElementById("authPassword").value;
+            const errEl = document.getElementById("authError");
+            errEl.classList.add("hidden");
+
+            try {
+                if (authMode === "login") {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                    showToast("Welcome back!");
+                } else {
+                    await createUserWithEmailAndPassword(auth, email, pass);
+                    showToast("Account created! History enabled.");
+                }
+                closeAuthModal();
+            } catch (err) {
+                errEl.textContent = err.message.replace("Firebase: ", "");
+                errEl.classList.remove("hidden");
+            }
+        };
+
+        window.loginAsGuest = async function() {
+            if (!auth) {
+                showToast("Firebase unavailable in this preview.", "warn");
+                return;
+            }
+            try {
+                await signInAnonymously(auth);
+                closeAuthModal();
+                showToast("Signed in as Demo Guest!");
+            } catch (err) {
+                showToast("Guest login failed: " + err.message, "warn");
+            }
+        };
+
+        window.handleLogout = async function() {
+            if (!auth) return;
+            await signOut(auth);
+            showToast("Logged out successfully.");
+        };
+
+        // ============================================================
+        // 2. MULTILINGUAL TRANSLATIONS & RTL
         // ============================================================
         const i18n = {
             en: {
-                tagline: "Free AI Prompt & Video Studio",
-                navAbout: "About",
-                navPrivacy: "Privacy",
-                navTerms: "Terms",
-                navContact: "Contact",
-                adLabel: "Advertisement Space",
+                tagline: "Free AI Prompt & Video Studio", navDemos: "Demos", navHistory: "My History",
+                navAbout: "About Us", navPrivacy: "Privacy Policy", navTerms: "Terms & Conditions", navContact: "Contact",
+                loginBtn: "Log In", logoutBtn: "Logout", adLabel: "Advertisement Space",
                 heroBadge: "100% Free • Runs in Browser • Zero API Keys Required",
-                heroTitle: 'Enhance Prompts & Create <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">AI-Style Videos</span> Instantly',
-                heroSubtitle: "Upgrade your raw ideas into cinematic AI video prompts, add Hero, Heroine & Side Character photos, and render downloadable videos with smooth motion and subtitles right in your browser.",
-                step1Title: "Prompt Enhancer & Ideas",
-                step1Hint: "Type an idea or pick a viral preset",
-                viralIdeasLabel: "Quick Viral Ideas:",
-                promptPlaceholder: "Write your scene idea here... e.g., A lone hero standing on a rainy cyberpunk rooftop looking at a glowing city...",
-                artStyleLabel: "Art Style",
-                enhanceBtn: "Enhance Prompt",
-                copyBtn: "Copy",
-                openInLabel: "Try prompt in:",
-                step2Title: "Character Cast (Optional)",
-                step2Hint: "Upload photos to overlay in video",
-                charHero: "Hero",
-                charHeroine: "Heroine",
-                charSide: "Side Character",
-                includeLabel: "Include",
-                uploadPhoto: "Upload Photo",
-                charNamePlaceholder: "Character name",
-                step3Title: "Video Studio Settings",
-                aspectLabel: "Aspect Ratio",
-                durationLabel: "Duration / Scenes",
-                motionLabel: "Motion Effect",
-                bgUploadTitle: "Custom Scene Background (Optional)",
-                bgUploadHint: "Leave empty to use animated procedural AI-style backgrounds",
-                bgUploadBtn: "Upload Image",
-                subtitleLabel: "Voiceover & Subtitle Text (Optional)",
-                enableTtsLabel: "Speak Narration",
-                subtitlePlaceholder: "Optional caption/narration shown on video & spoken aloud...",
-                generateBtn: "Generate Video",
-                generatingBtn: "Rendering Video...",
-                previewTitle: "Studio Preview",
-                statusReady: "Ready",
-                statusRecording: "Recording...",
-                statusDone: "Completed",
-                renderingText: "Rendering video in browser...",
-                videoReadyMsg: "Video ready! Preview or download below:",
-                downloadBtn: "Download Video",
-                footerCopy: "© 2026 PromptMotion Studio. Free & Open for Creators.",
-                toastEnhanced: "Prompt enhanced with cinematic details!",
-                toastCopied: "Prompt copied to clipboard!",
-                toastEmpty: "Please enter a prompt or pick a viral idea first.",
-                toastDone: "Video generated successfully!"
+                heroTitle: 'Enhance Prompts &amp; Render <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Cinematic Videos</span>',
+                heroSubtitle: "Upgrade ideas with viral presets, cast Hero, Heroine & Side Character photos, preview multilingual voices, save your project history, and export animated .webm videos directly from your browser.",
+                step1Title: "Prompt Enhancer & Ideas", step1Hint: "Write an idea or click Magic Enhance",
+                viralIdeasLabel: "Quick Viral Ideas:", promptPlaceholder: "Write your scene idea here...",
+                enhanceBtn: "Magic Enhance", copyBtn: "Copy",
+                step2Title: "Character Cast (Optional)", step2Hint: "Photos are composited locally with glowing frames",
+                charHero: "Hero", charHeroine: "Heroine", charSide: "Side Character",
+                includeLabel: "Include", uploadPhoto: "Upload Photo", charNamePlaceholder: "Character name",
+                step3Title: "Video & Voice Studio", aspectLabel: "Aspect Ratio", artStyleLabel: "Art Style", durationLabel: "Duration",
+                subtitleLabel: "Voiceover & Subtitle Script", enableTtsLabel: "Auto Narration", previewVoiceBtn: "Preview Voice",
+                subtitlePlaceholder: "Write narration in English, বাংলা, हिन्दी, العربية, Español or Français...",
+                voiceHint: "Smart Voice Engine: Uses online TTS fallback when local device voices for Bengali/Hindi/etc. are missing.",
+                generateBtn: "Generate Video", generatingBtn: "Rendering Video...",
+                previewTitle: "Live Studio Canvas", statusReady: "Live Preview", statusRecording: "Recording...", statusDone: "Completed",
+                renderingText: "Rendering video in browser...", videoReadyMsg: "Video ready! Preview or download below:",
+                downloadBtn: "Download Video (.webm)", demoTitle: "Interactive Demo Videos",
+                demoSubtitle: "Hover or tap any card to watch a live animation, then load it into the studio in one click.",
+                usePromptBtn: "Use This Prompt", historyTitle: "My History",
+                historySubtitle: "All your generated video projects are automatically saved to your account.",
+                historyLoginPrompt: "Log in or continue as a Guest to save and restore your video projects across sessions.",
+                footerCopy: "© 2026 PromptMotion Studio. Free for Creators Worldwide."
             },
             bn: {
-                tagline: "ফ্রি AI প্রম্পট ও ভিডিও স্টুডিও",
-                navAbout: "আমাদের সম্পর্কে",
-                navPrivacy: "প্রাইভেসি",
-                navTerms: "শর্তাবলী",
-                navContact: "যোগাযোগ",
-                adLabel: "বিজ্ঞাপনের জায়গা",
+                tagline: "ফ্রি AI প্রম্পট ও ভিডিও স্টুডিও", navDemos: "ডেমো", navHistory: "আমার হিস্টোরি",
+                navAbout: "আমাদের সম্পর্কে", navPrivacy: "প্রাইভেসি পলিসি", navTerms: "শর্তাবলী", navContact: "যোগাযোগ",
+                loginBtn: "লগ ইন", logoutBtn: "লগআউট", adLabel: "বিজ্ঞাপনের জায়গা",
                 heroBadge: "১০০% ফ্রি • ব্রাউজারেই চলে • কোনো API Key লাগে না",
-                heroTitle: 'প্রম্পট উন্নত করুন এবং <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">AI স্টাইল ভিডিও</span> বানান',
-                heroSubtitle: "আপনার আইডিয়াকে সিনেমাটিক AI প্রম্পটে রূপান্তর করুন, হিরো, হিরোইন ও সাইড ক্যারেক্টারের ছবি যোগ করুন এবং ব্রাউজারেই ডাউনলোডযোগ্য ভিডিও তৈরি করুন।",
-                step1Title: "প্রম্পট এনহ্যান্সার ও আইডিয়া",
-                step1Hint: "আইডিয়া লিখুন বা নিচ থেকে সিলেক্ট করুন",
-                viralIdeasLabel: "ভাইরাল আইডিয়া সমূহ:",
-                promptPlaceholder: "আপনার ভিডিওর আইডিয়া লিখুন... যেমন: বৃষ্টির রাতে ছাদে দাঁড়িয়ে থাকা একজন হিরো...",
-                artStyleLabel: "আর্ট স্টাইল",
-                enhanceBtn: "প্রম্পট উন্নত করুন",
-                copyBtn: "কপি",
-                openInLabel: "প্রম্পট ব্যবহার করুন:",
-                step2Title: "চরিত্রের ছবি (ঐচ্ছিক)",
-                step2Hint: "ভিডিওতে দেখানোর জন্য ছবি আপলোড করুন",
-                charHero: "হিরো (Hero)",
-                charHeroine: "হিরোইন (Heroine)",
-                charSide: "সাইড ক্যারেক্টার",
-                includeLabel: "যুক্ত করুন",
-                uploadPhoto: "ছবি দিন",
-                charNamePlaceholder: "চরিত্রের নাম",
-                step3Title: "ভিডিও স্টুডিও সেটিংস",
-                aspectLabel: "অ্যাসপেক্ট রেশিও",
-                durationLabel: "দৈর্ঘ্য / দৃশ্য",
-                motionLabel: "মোশন ইফেক্ট",
-                bgUploadTitle: "কাস্টম ব্যাকগ্রাউন্ড ছবি (ঐচ্ছিক)",
-                bgUploadHint: "ফাঁকা রাখলে স্বয়ংক্রিয় অ্যানিমেটেড ব্যাকগ্রাউন্ড ব্যবহার হবে",
-                bgUploadBtn: "ছবি আপলোড",
-                subtitleLabel: "ভয়েসওভার ও সাবটাইটেল (ঐচ্ছিক)",
-                enableTtsLabel: "ভয়েস শোনান",
-                subtitlePlaceholder: "ভিডিওতে যে লেখা/কথা দেখাবে তা লিখুন...",
-                generateBtn: "ভিডিও তৈরি করুন",
-                generatingBtn: "ভিডিও তৈরি হচ্ছে...",
-                previewTitle: "স্টুডিও প্রিভিউ",
-                statusReady: "প্রস্তুত",
-                statusRecording: "রেকর্ড হচ্ছে...",
-                statusDone: "সম্পন্ন",
-                renderingText: "ব্রাউজারে ভিডিও তৈরি হচ্ছে...",
-                videoReadyMsg: "ভিডিও প্রস্তুত! নিচ থেকে দেখুন বা ডাউনলোড করুন:",
-                downloadBtn: "ভিডিও ডাউনলোড করুন",
-                footerCopy: "© ২০২৬ PromptMotion Studio. ক্রিয়েটরদের জন্য ফ্রি ও উন্মুক্ত।",
-                toastEnhanced: "প্রম্পটটি সিনেমাটিক ডিটেইলসহ উন্নত করা হয়েছে!",
-                toastCopied: "প্রম্পট কপি হয়েছে!",
-                toastEmpty: "আগে একটি প্রম্পট লিখুন অথবা আইডিয়া সিলেক্ট করুন।",
-                toastDone: "ভিডিও সফলভাবে তৈরি হয়েছে!"
+                heroTitle: 'প্রম্পট উন্নত করুন ও <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">সিনেমাটিক ভিডিও</span> বানান',
+                heroSubtitle: "ভাইরাল আইডিয়া বেছে নিন, হিরো/হিরোইনের ছবি দিন, যেকোনো ভাষায় ভয়েস শুনুন, হিস্টোরি সেভ রাখুন এবং সরাসরি ব্রাউজার থেকেই ভিডিও ডাউনলোড করুন।",
+                step1Title: "প্রম্পট এনহ্যান্সার ও আইডিয়া", step1Hint: "আইডিয়া লিখুন বা ম্যাজিক এনহ্যান্স চাপুন",
+                viralIdeasLabel: "দ্রুত ভাইরাল আইডিয়া:", promptPlaceholder: "আপনার দৃশ্যের আইডিয়া লিখুন...",
+                enhanceBtn: "ম্যাজিক এনহ্যান্স", copyBtn: "কপি",
+                step2Title: "চরিত্রের ছবি (ঐচ্ছিক)", step2Hint: "ছবিগুলো গ্লোয়িং ফ্রেমে ভিডিওতে দেখাবে",
+                charHero: "হিরো", charHeroine: "হিরোইন", charSide: "সাইড ক্যারেক্টার",
+                includeLabel: "যুক্ত করুন", uploadPhoto: "ছবি দিন", charNamePlaceholder: "চরিত্রের নাম",
+                step3Title: "ভিডিও ও ভয়েস স্টুডিও", aspectLabel: "অ্যাসপেক্ট রেশিও", artStyleLabel: "আর্ট স্টাইল", durationLabel: "দৈর্ঘ্য",
+                subtitleLabel: "ভয়েসওভার ও সাবটাইটেল স্ক্রিপ্ট", enableTtsLabel: "অটো ভয়েস", previewVoiceBtn: "ভয়েস শুনুন",
+                subtitlePlaceholder: "বাংলা, English, हिन्दी বা العربية-তে ভয়েসওভার লিখুন...",
+                voiceHint: "স্মার্ট ভয়েস ইঞ্জিন: ফোনে বাংলা ভয়েস প্যাক না থাকলেও অনলাইন TTS দিয়ে পরিষ্কার ভয়েস শোনানোর চেষ্টা করবে।",
+                generateBtn: "ভিডিও তৈরি করুন", generatingBtn: "ভিডিও তৈরি হচ্ছে...",
+                previewTitle: "লাইভ স্টুডিও ক্যানভাস", statusReady: "লাইভ প্রিভিউ", statusRecording: "রেকর্ড হচ্ছে...", statusDone: "সম্পন্ন",
+                renderingText: "ব্রাউজারে ভিডিও তৈরি হচ্ছে...", videoReadyMsg: "ভিডিও প্রস্তুত! নিচ থেকে দেখুন বা ডাউনলোড করুন:",
+                downloadBtn: "ভিডিও ডাউনলোড (.webm)", demoTitle: "ইন্টারেক্টিভ ডেমো ভিডিও",
+                demoSubtitle: "যেকোনো কার্ডে ক্লিক করে সরাসরি স্টুডিওতে প্রম্পট লোড করুন।",
+                usePromptBtn: "এই প্রম্পট ব্যবহার করুন", historyTitle: "আমার হিস্টোরি",
+                historySubtitle: "আপনার তৈরি সব ভিডিও প্রজেক্ট অ্যাকাউন্টে অটোমেটিক সেভ থাকে।",
+                historyLoginPrompt: "আপনার প্রজেক্ট হিস্টোরি সেভ রাখতে লগ ইন করুন অথবা গেস্ট হিসেবে প্রবেশ করুন।",
+                footerCopy: "© ২০২৬ PromptMotion Studio. বিশ্বজুড়ে ক্রিয়েটরদের জন্য ফ্রি।"
             },
             hi: {
-                tagline: "फ्री AI प्रॉम्प्ट और वीडियो स्टूडियो",
-                navAbout: "हमारे बारे में",
-                navPrivacy: "प्राइवेसी",
-                navTerms: "नियम",
-                navContact: "संपर्क",
-                adLabel: "विज्ञापन स्थान",
+                tagline: "फ्री AI प्रॉम्प्ट और वीडियो स्टूडियो", navDemos: "डेमो", navHistory: "मेरी हिस्ट्री",
+                navAbout: "हमारे बारे में", navPrivacy: "प्राइवेसी पॉलिसी", navTerms: "नियम", navContact: "संपर्क",
+                loginBtn: "लॉग इन", logoutBtn: "लॉगआउट", adLabel: "विज्ञापन स्थान",
                 heroBadge: "100% फ्री • ब्राउज़र में चले • कोई API Key नहीं",
-                heroTitle: 'प्रॉम्प्ट बेहतर बनाएं और <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">AI वीडियो</span> तुरंत तैयार करें',
-                heroSubtitle: "अपने आइडिया को सिनेमैटिक AI प्रॉम्प्ट में बदलें, हीरो, हीरोइन व साइड कैरेक्टर की फोटो जोड़ें और सीधे ब्राउज़र में वीडियो बनाकर डाउनलोड करें।",
-                step1Title: "प्रॉम्प्ट एन्हांसर और आइडिया",
-                step1Hint: "आइडिया लिखें या वायरल प्रीसेट चुनें",
-                viralIdeasLabel: "त्वरित वायरल आइडिया:",
-                promptPlaceholder: "अपना सीन आइडिया लिखें... जैसे: बारिश की रात में छत पर खड़ा एक हीरो...",
-                artStyleLabel: "आर्ट स्टाइल",
-                enhanceBtn: "प्रॉम्प्ट बेहतर करें",
-                copyBtn: "कॉपी",
-                openInLabel: "प्रॉम्प्ट यहाँ आज़माएं:",
-                step2Title: "किरदारों की फोटो (वैकल्पिक)",
-                step2Hint: "वीडियो में दिखाने के लिए फोटो अपलोड करें",
-                charHero: "हीरो (Hero)",
-                charHeroine: "हीरोइन (Heroine)",
-                charSide: "साइड कैरेक्टर",
-                includeLabel: "शामिल करें",
-                uploadPhoto: "फोटो अपलोड",
-                charNamePlaceholder: "किरदार का नाम",
-                step3Title: "वीडियो स्टूडियो सेटिंग्स",
-                aspectLabel: "आस्पेक्ट रेशियो",
-                durationLabel: "अवधि / सीन",
-                motionLabel: "मोशन इफेक्ट",
-                bgUploadTitle: "कस्टम बैकग्राउंड (वैकल्पिक)",
-                bgUploadHint: "खाली छोड़ने पर ऑटोमैटिक एनिमेटेड बैकग्राउंड बनेगा",
-                bgUploadBtn: "इमेज चुनें",
-                subtitleLabel: "वॉइसओवर और सबटाइटल (वैकल्पिक)",
-                enableTtsLabel: "वॉइस सुनाएं",
-                subtitlePlaceholder: "वीडियो पर दिखाने के लिए सबटाइटल लिखें...",
-                generateBtn: "वीडियो बनाएं",
-                generatingBtn: "वीडियो बन रहा है...",
-                previewTitle: "स्टूडियो प्रीव्यू",
-                statusReady: "तैयार",
-                statusRecording: "रिकॉर्डिंग...",
-                statusDone: "पूर्ण",
-                renderingText: "ब्राउज़र में वीडियो तैयार हो रहा है...",
-                videoReadyMsg: "वीडियो तैयार है! नीचे देखें या डाउनलोड करें:",
-                downloadBtn: "वीडियो डाउनलोड करें",
-                footerCopy: "© 2026 PromptMotion Studio. क्रिएटर्स के लिए फ्री।",
-                toastEnhanced: "प्रॉम्प्ट बेहतर हो गया!",
-                toastCopied: "प्रॉम्प्ट कॉपी हो गया!",
-                toastEmpty: "कृपया पहले प्रॉम्प्ट लिखें या आइडिया चुनें।",
-                toastDone: "वीडियो सफलतापूर्वक बन गया!"
+                heroTitle: 'प्रॉम्प्ट बेहतर बनाएं और <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">सिनेमैटिक वीडियो</span> बनाएं',
+                heroSubtitle: "वायरल आइडिया चुनें, किरदारों की फोटो जोड़ें, बहुभाषी वॉइस सुनें और अपनी हिस्ट्री सुरक्षित रखें।",
+                step1Title: "प्रॉम्प्ट एन्हांसर", step1Hint: "आइडिया लिखें या मैजिक एन्हांस करें",
+                viralIdeasLabel: "वायरल आइडिया:", promptPlaceholder: "अपना सीन आइडिया लिखें...",
+                enhanceBtn: "मैजिक एन्हांस", copyBtn: "कॉपी",
+                step2Title: "किरदारों की फोटो (वैकल्पिक)", step2Hint: "फोटो को वीडियो में फ्रेम किया जाएगा",
+                charHero: "हीरो", charHeroine: "हीरोइन", charSide: "साइड कैरेक्टर",
+                includeLabel: "शामिल करें", uploadPhoto: "फोटो अपलोड", charNamePlaceholder: "नाम",
+                step3Title: "वीडियो व वॉइस स्टूडियो", aspectLabel: "रेशियो", artStyleLabel: "स्टाइल", durationLabel: "अवधि",
+                subtitleLabel: "वॉइसओवर व सबटाइटल", enableTtsLabel: "ऑटो वॉइस", previewVoiceBtn: "वॉइस सुनें",
+                subtitlePlaceholder: "हिन्दी, বাংলা या English में लिखें...",
+                voiceHint: "स्मार्ट वॉइस इंजन: लोकल वॉइस न होने पर ऑनलाइन TTS का उपयोग करता है।",
+                generateBtn: "वीडियो बनाएं", generatingBtn: "वीडियो बन रहा है...",
+                previewTitle: "लाइव कैनवस", statusReady: "लाइव प्रीव्यू", statusRecording: "रिकॉर्डिंग...", statusDone: "पूर्ण",
+                renderingText: "वीडियो रेंडर हो रहा है...", videoReadyMsg: "वीडियो तैयार है!",
+                downloadBtn: "डाउनलोड (.webm)", demoTitle: "डेमो वीडियो",
+                demoSubtitle: "एक क्लिक में प्रॉम्ट लोड करें।",
+                usePromptBtn: "यह प्रॉम्प्ट चुनें", historyTitle: "मेरी हिस्ट्री",
+                historySubtitle: "आपके सभी प्रोजेक्ट सुरक्षित हैं।",
+                historyLoginPrompt: "हिस्ट्री सेव करने के लिए लॉग इन करें।",
+                footerCopy: "© 2026 PromptMotion Studio."
             },
             ar: {
-                tagline: "استوديو مجاني للأوامر والفيديو بالذكاء الاصطناعي",
-                navAbout: "حول",
-                navPrivacy: "الخصوصية",
-                navTerms: "الشروط",
-                navContact: "اتصل بنا",
-                adLabel: "مساحة إعلانية",
-                heroBadge: "مجاني 100% • يعمل في المتصفح • بدون مفاتيح API",
-                heroTitle: 'حسّن أوامرك وأنشئ <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">فيديوهات AI</span> فوراً',
-                heroSubtitle: "طوّر أفكارك إلى أوامر فيديو سينمائية، وأضف صور البطل والبطلة والشخصية الجانبية، وأنشئ فيديوهات قابلة للتنزيل مباشرة في متصفحك.",
-                step1Title: "محسّن الأوامر والأفكار",
-                step1Hint: "اكتب فكرة أو اختر قالباً جاهزاً",
-                viralIdeasLabel: "أفكار سريعة رائجة:",
-                promptPlaceholder: "اكتب فكرة المشهد هنا...",
-                artStyleLabel: "الأسلوب الفني",
-                enhanceBtn: "تحسين الأمر",
-                copyBtn: "نسخ",
-                openInLabel: "جرّب الأمر في:",
-                step2Title: "صور الشخصيات (اختياري)",
-                step2Hint: "ارفع صوراً لعرضها داخل الفيديو",
-                charHero: "البطل (Hero)",
-                charHeroine: "البطلة (Heroine)",
-                charSide: "شخصية جانبية",
-                includeLabel: "تضمين",
-                uploadPhoto: "رفع صورة",
-                charNamePlaceholder: "اسم الشخصية",
-                step3Title: "إعدادات استوديو الفيديو",
-                aspectLabel: "نسبة العرض",
-                durationLabel: "المدة / المشاهد",
-                motionLabel: "تأثير الحركة",
-                bgUploadTitle: "خلفية مخصصة (اختياري)",
-                bgUploadHint: "اتركه فارغاً لاستخدام خلفيات متحركة تلقائية",
-                bgUploadBtn: "رفع صورة",
-                subtitleLabel: "التعليق الصوتي والترجمة (اختياري)",
-                enableTtsLabel: "تشغيل الصوت",
-                subtitlePlaceholder: "اكتب نصاً ليظهر على الفيديو ويُنطق...",
-                generateBtn: "إنشاء الفيديو",
-                generatingBtn: "جاري الإنشاء...",
-                previewTitle: "معاينة الاستوديو",
-                statusReady: "جاهز",
-                statusRecording: "جاري التسجيل...",
-                statusDone: "مكتمل",
-                renderingText: "جاري إنشاء الفيديو في المتصفح...",
-                videoReadyMsg: "الفيديو جاهز! يمكنك المعاينة أو التنزيل:",
-                downloadBtn: "تنزيل الفيديو",
-                footerCopy: "© 2026 PromptMotion Studio. مجاني ومفتوح للمبدعين.",
-                toastEnhanced: "تم تحسين الأمر بتفاصيل سينمائية!",
-                toastCopied: "تم نسخ الأمر!",
-                toastEmpty: "يرجى إدخال أمر أو اختيار فكرة أولاً.",
-                toastDone: "تم إنشاء الفيديو بنجاح!"
+                tagline: "استوديو مجاني للأوامر والفيديو", navDemos: "عروض", navHistory: "سجلي",
+                navAbout: "من نحن", navPrivacy: "الخصوصية", navTerms: "الشروط", navContact: "اتصل بنا",
+                loginBtn: "دخول", logoutBtn: "خروج", adLabel: "مساحة إعلانية",
+                heroBadge: "مجاني 100% • في المتصفح • بدون API Key",
+                heroTitle: 'حسّن أوامرك وأنشئ <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">فيديوهات سينمائية</span>',
+                heroSubtitle: "أضف صور الشخصيات، واستمع للأصوات متعددة اللغات، واحفظ مشاريعك في سحابة حسابك.",
+                step1Title: "محسّن الأوامر", step1Hint: "اكتب فكرة أو استخدم التحسين السحري",
+                viralIdeasLabel: "أفكار رائجة:", promptPlaceholder: "اكتب فكرة المشهد...",
+                enhanceBtn: "تحسين سحري", copyBtn: "نسخ",
+                step2Title: "صور الشخصيات (اختياري)", step2Hint: "تُدمج الصور محلياً بإطارات مضيئة",
+                charHero: "البطل", charHeroine: "البطلة", charSide: "شخصية جانبية",
+                includeLabel: "تضمين", uploadPhoto: "رفع صورة", charNamePlaceholder: "الاسم",
+                step3Title: "استوديو الفيديو والصوت", aspectLabel: "النسبة", artStyleLabel: "الأسلوب", durationLabel: "المدة",
+                subtitleLabel: "التعليق الصوتي والترجمة", enableTtsLabel: "صوت تلقائي", previewVoiceBtn: "معاينة الصوت",
+                subtitlePlaceholder: "اكتب النص باللغة العربية أو الإنجليزية...",
+                voiceHint: "محرك صوت ذكي يعمل بدون تحميل حزم الصوت.",
+                generateBtn: "إنشاء الفيديو", generatingBtn: "جاري الإنشاء...",
+                previewTitle: "معاينة الاستوديو", statusReady: "معاينة مباشرة", statusRecording: "جاري التسجيل...", statusDone: "مكتمل",
+                renderingText: "جاري الرندر...", videoReadyMsg: "الفيديو جاهز!",
+                downloadBtn: "تنزيل (.webm)", demoTitle: "فيديوهات تجريبية",
+                demoSubtitle: "اضغط لاستخدام أي قالب فوراً.",
+                usePromptBtn: "استخدام هذا الأمر", historyTitle: "سجلي",
+                historySubtitle: "يتم حفظ مشاريعك تلقائياً.",
+                historyLoginPrompt: "سجّل الدخول لحفظ مشاريعك.",
+                footerCopy: "© 2026 PromptMotion Studio."
             },
             es: {
-                tagline: "Estudio Gratis de Prompts y Video IA",
-                navAbout: "Acerca de",
-                navPrivacy: "Privacidad",
-                navTerms: "Términos",
-                navContact: "Contacto",
-                adLabel: "Espacio Publicitario",
-                heroBadge: "100% Gratis • En tu Navegador • Sin API Keys",
-                heroTitle: 'Mejora Prompts y Crea <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Videos Estilo IA</span>',
-                heroSubtitle: "Convierte ideas en prompts cinematográficos, añade fotos del Héroe, Heroína y personaje secundario, y exporta videos directamente en tu navegador.",
-                step1Title: "Mejorador de Prompts e Ideas",
-                step1Hint: "Escribe una idea o elige un preset viral",
-                viralIdeasLabel: "Ideas Virales Rápidas:",
-                promptPlaceholder: "Escribe tu escena aquí...",
-                artStyleLabel: "Estilo Artístico",
-                enhanceBtn: "Mejorar Prompt",
-                copyBtn: "Copiar",
-                openInLabel: "Probar prompt en:",
-                step2Title: "Personajes (Opcional)",
-                step2Hint: "Sube fotos para incluir en el video",
-                charHero: "Héroe",
-                charHeroine: "Heroína",
-                charSide: "Secundario",
-                includeLabel: "Incluir",
-                uploadPhoto: "Subir Foto",
-                charNamePlaceholder: "Nombre",
-                step3Title: "Ajustes de Video",
-                aspectLabel: "Formato",
-                durationLabel: "Duración / Escenas",
-                motionLabel: "Movimiento",
-                bgUploadTitle: "Fondo Personalizado (Opcional)",
-                bgUploadHint: "Déjalo vacío para fondos animados automáticos",
-                bgUploadBtn: "Subir Imagen",
-                subtitleLabel: "Voz y Subtítulos (Opcional)",
-                enableTtsLabel: "Narración de Voz",
-                subtitlePlaceholder: "Texto opcional para subtítulos y voz...",
-                generateBtn: "Generar Video",
-                generatingBtn: "Renderizando...",
-                previewTitle: "Vista Previa",
-                statusReady: "Listo",
-                statusRecording: "Grabando...",
-                statusDone: "Completado",
-                renderingText: "Renderizando video en el navegador...",
-                videoReadyMsg: "¡Video listo! Mira o descárgalo abajo:",
-                downloadBtn: "Descargar Video",
-                footerCopy: "© 2026 PromptMotion Studio. Gratis para Creadores.",
-                toastEnhanced: "¡Prompt mejorado con detalles cinematográficos!",
-                toastCopied: "¡Prompt copiado!",
-                toastEmpty: "Escribe una idea o elige un preset primero.",
-                toastDone: "¡Video generado con éxito!"
+                tagline: "Estudio Gratis de Video IA", navDemos: "Demos", navHistory: "Mi Historial",
+                navAbout: "Nosotros", navPrivacy: "Privacidad", navTerms: "Términos", navContact: "Contacto",
+                loginBtn: "Entrar", logoutBtn: "Salir", adLabel: "Espacio Publicitario",
+                heroBadge: "100% Gratis • En el Navegador • Sin API Key",
+                heroTitle: 'Mejora Prompts y Crea <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Videos Cinematográficos</span>',
+                heroSubtitle: "Añade fotos de personajes, escucha voces multilingües y guarda tu historial en la nube.",
+                step1Title: "Mejorador de Prompts", step1Hint: "Escribe una idea o usa Magic Enhance",
+                viralIdeasLabel: "Ideas Virales:", promptPlaceholder: "Escribe tu escena...",
+                enhanceBtn: "Magic Enhance", copyBtn: "Copiar",
+                step2Title: "Personajes (Opcional)", step2Hint: "Fotos integradas con marcos luminosos",
+                charHero: "Héroe", charHeroine: "Heroína", charSide: "Secundario",
+                includeLabel: "Incluir", uploadPhoto: "Subir Foto", charNamePlaceholder: "Nombre",
+                step3Title: "Estudio de Video y Voz", aspectLabel: "Formato", artStyleLabel: "Estilo", durationLabel: "Duración",
+                subtitleLabel: "Guion de Voz y Subtítulos", enableTtsLabel: "Voz Auto", previewVoiceBtn: "Probar Voz",
+                subtitlePlaceholder: "Escribe en Español, English, বাংলা...",
+                voiceHint: "Motor de voz inteligente con respaldo TTS en línea.",
+                generateBtn: "Generar Video", generatingBtn: "Renderizando...",
+                previewTitle: "Lienzo en Vivo", statusReady: "Vista Previa", statusRecording: "Grabando...", statusDone: "Listo",
+                renderingText: "Renderizando video...", videoReadyMsg: "¡Video listo!",
+                downloadBtn: "Descargar (.webm)", demoTitle: "Videos Demo",
+                demoSubtitle: "Carga cualquier demo en un clic.",
+                usePromptBtn: "Usar este Prompt", historyTitle: "Mi Historial",
+                historySubtitle: "Todos tus proyectos guardados automáticamente.",
+                historyLoginPrompt: "Inicia sesión para guardar tu historial.",
+                footerCopy: "© 2026 PromptMotion Studio."
             },
             fr: {
-                tagline: "Studio Gratuit de Prompts & Vidéo IA",
-                navAbout: "À propos",
-                navPrivacy: "Confidentialité",
-                navTerms: "Conditions",
-                navContact: "Contact",
-                adLabel: "Espace Publicitaire",
-                heroBadge: "100% Gratuit • Dans le Navigateur • Sans Clé API",
-                heroTitle: 'Améliorez vos Prompts & Créez des <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Vidéos IA</span>',
-                heroSubtitle: "Transformez vos idées en prompts cinématographiques, ajoutez les photos du Héros, Héroïne et personnage secondaire, puis exportez la vidéo.",
-                step1Title: "Améliorateur de Prompts & Idées",
-                step1Hint: "Écrivez une idée ou choisissez un modèle",
-                viralIdeasLabel: "Idées Virales Rapides :",
-                promptPlaceholder: "Décrivez votre scène ici...",
-                artStyleLabel: "Style Artistique",
-                enhanceBtn: "Améliorer le Prompt",
-                copyBtn: "Copier",
-                openInLabel: "Tester le prompt sur :",
-                step2Title: "Casting (Optionnel)",
-                step2Hint: "Importez des photos pour les afficher dans la vidéo",
-                charHero: "Héros",
-                charHeroine: "Héroïne",
-                charSide: "Secondaire",
-                includeLabel: "Inclure",
-                uploadPhoto: "Importer",
-                charNamePlaceholder: "Nom",
-                step3Title: "Paramètres Vidéo",
-                aspectLabel: "Format",
-                durationLabel: "Durée / Scènes",
-                motionLabel: "Effet de Mouvement",
-                bgUploadTitle: "Arrière-plan Personnalisé (Optionnel)",
-                bgUploadHint: "Laissez vide pour des fonds animés procéduraux",
-                bgUploadBtn: "Choisir Image",
-                subtitleLabel: "Voix Off & Sous-titres (Optionnel)",
-                enableTtsLabel: "Lire la Narration",
-                subtitlePlaceholder: "Texte affiché et lu sur la vidéo...",
-                generateBtn: "Générer la Vidéo",
-                generatingBtn: "Rendu en cours...",
-                previewTitle: "Aperçu Studio",
-                statusReady: "Prêt",
-                statusRecording: "Enregistrement...",
-                statusDone: "Terminé",
-                renderingText: "Rendu de la vidéo dans le navigateur...",
-                videoReadyMsg: "Vidéo prête ! Aperçu ou téléchargement ci-dessous :",
-                downloadBtn: "Télécharger la Vidéo",
-                footerCopy: "© 2026 PromptMotion Studio. Gratuit pour les Créateurs.",
-                toastEnhanced: "Prompt amélioré avec des détails cinématographiques !",
-                toastCopied: "Prompt copié !",
-                toastEmpty: "Veuillez saisir une idée ou choisir un modèle.",
-                toastDone: "Vidéo générée avec succès !"
+                tagline: "Studio Gratuit Vidéo IA", navDemos: "Démos", navHistory: "Historique",
+                navAbout: "À propos", navPrivacy: "Confidentialité", navTerms: "Conditions", navContact: "Contact",
+                loginBtn: "Connexion", logoutBtn: "Déconnexion", adLabel: "Espace Publicitaire",
+                heroBadge: "100% Gratuit • Dans le Navigateur • Sans API Key",
+                heroTitle: 'Améliorez vos Prompts &amp; Créez des <span class="bg-gradient-to-r from-cyan-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">Vidéos Cinéma</span>',
+                heroSubtitle: "Ajoutez vos personnages, écoutez les voix multilingues et sauvegardez votre historique.",
+                step1Title: "Améliorateur de Prompts", step1Hint: "Écrivez une idée ou cliquez sur Magic Enhance",
+                viralIdeasLabel: "Idées Virales :", promptPlaceholder: "Décrivez votre scène...",
+                enhanceBtn: "Magic Enhance", copyBtn: "Copier",
+                step2Title: "Casting (Optionnel)", step2Hint: "Photos intégrées avec cadres lumineux",
+                charHero: "Héros", charHeroine: "Héroïne", charSide: "Secondaire",
+                includeLabel: "Inclure", uploadPhoto: "Importer", charNamePlaceholder: "Nom",
+                step3Title: "Studio Vidéo & Voix", aspectLabel: "Format", artStyleLabel: "Style", durationLabel: "Durée",
+                subtitleLabel: "Script Voix & Sous-titres", enableTtsLabel: "Voix Auto", previewVoiceBtn: "Tester la Voix",
+                subtitlePlaceholder: "Écrivez en Français, English, বাংলা...",
+                voiceHint: "Moteur vocal intelligent avec secours TTS en ligne.",
+                generateBtn: "Générer la Vidéo", generatingBtn: "Rendu en cours...",
+                previewTitle: "Aperçu en Direct", statusReady: "Aperçu Live", statusRecording: "Enregistrement...", statusDone: "Terminé",
+                renderingText: "Rendu de la vidéo...", videoReadyMsg: "Vidéo prête !",
+                downloadBtn: "Télécharger (.webm)", demoTitle: "Vidéos Démo",
+                demoSubtitle: "Chargez une démo en un clic.",
+                usePromptBtn: "Utiliser ce Prompt", historyTitle: "Mon Historique",
+                historySubtitle: "Tous vos projets sont sauvegardés.",
+                historyLoginPrompt: "Connectez-vous pour sauvegarder vos projets.",
+                footerCopy: "© 2026 PromptMotion Studio."
             }
         };
 
         let currentLang = "en";
-
-        function changeLanguage(lang) {
+        window.changeLanguage = function(lang) {
             currentLang = lang;
             const dict = i18n[lang] || i18n.en;
             document.documentElement.lang = lang;
@@ -857,98 +1041,151 @@
                     else el.textContent = dict[key];
                 }
             });
-
             document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
                 const key = el.getAttribute("data-i18n-placeholder");
                 if (dict[key]) el.placeholder = dict[key];
             });
-        }
-
-        // ============================================================
-        // 2. VIRAL IDEAS & PROMPT ENHANCER
-        // ============================================================
-        const viralIdeas = [
-            { label: "🌧️ Emotional Rain Story", text: "Two old friends reuniting under a glowing streetlamp during a heavy midnight rainstorm, holding an umbrella, emotional slow motion." },
-            { label: "🚀 Sci-Fi City Chase", text: "A futuristic hoverbike speeding through towering neon skyscrapers at night, flying rain droplets, dramatic blue and magenta reflections." },
-            { label: "🏺 Ancient Mystery", text: "An explorer holding a torch inside a giant forgotten golden temple, dust particles floating in sunbeams, mysterious atmosphere." },
-            { label: "🐱 Cute Pet Adventure", text: "A tiny orange kitten wearing a miniature backpack crossing a sunlit forest bridge, joyful expressive eyes, whimsical storybook mood." },
-            { label: "🔥 Motivational Quote", text: "A lone runner reaching the peak of a misty mountain at golden sunrise, triumphant wide shot, inspiring clouds parting behind." },
-            { label: "🌿 Nature Documentary", text: "Crystal clear turquoise waterfall plunging into a lush emerald jungle lagoon, slow-motion mist rising, vibrant birds flying past." }
-        ];
-
-        const styleModifiers = {
-            cinematic: "cinematic 35mm film still, dramatic chiaroscuro lighting, anamorphic lens flare, shallow depth of field, 4K ultra-detailed, movie color grading",
-            anime: "high-budget anime movie style, Makoto Shinkai inspired sky and lighting, crisp line art, vibrant expressive colors, dynamic motion blur",
-            pixar: "3D Pixar and Disney animation style, soft subsurface scattering, charming expressive character lighting, rich global illumination, Octane render",
-            realistic: "photorealistic raw DSLR photography, natural golden hour lighting, lifelike skin and fabric textures, 85mm lens, sharp focus, 8K",
-            cyberpunk: "cyberpunk neon noir aesthetic, glowing cyan and magenta signs reflecting on wet asphalt, volumetric fog, futuristic atmosphere, sharp reflections",
-            horror: "eerie atmospheric horror cinematography, deep shadows, cold desaturated teal grading, creeping mist, suspenseful low-angle camera, film grain",
-            vintage: "nostalgic 1970s vintage Kodak film aesthetic, warm muted tones, soft halation glow, subtle film grain, classic handheld framing"
         };
 
+        // ============================================================
+        // 3. ZERO-CONFIG MULTILINGUAL VOICE ENGINE (Online TTS + Web Speech Fallback)
+        // ============================================================
+        function speakSmart(text, langCode) {
+            if (!text) return;
+            const audioEl = document.getElementById("ttsAudio");
+            const safeText = text.slice(0, 190);
+            const gLang = langCode || "en";
+
+            // Cancel any ongoing speech
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            audioEl.pause();
+
+            // Check if local browser has a matching voice
+            const voices = ("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : [];
+            const hasLocalVoice = voices.some(v => v.lang.toLowerCase().startsWith(gLang.toLowerCase()));
+
+            const useWebSpeech = () => {
+                if (!("speechSynthesis" in window)) return;
+                const utter = new SpeechSynthesisUtterance(safeText);
+                const map = { en: "en-US", bn: "bn-BD", hi: "hi-IN", ar: "ar-SA", es: "es-ES", fr: "fr-FR" };
+                utter.lang = map[gLang] || "en-US";
+                const match = voices.find(v => v.lang.toLowerCase().startsWith(gLang.toLowerCase()));
+                if (match) utter.voice = match;
+                window.speechSynthesis.speak(utter);
+            };
+
+            if (hasLocalVoice) {
+                useWebSpeech();
+            } else {
+                // Attempt free online TTS audio stream fallback first
+                const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${encodeURIComponent(gLang)}&q=${encodeURIComponent(safeText)}`;
+                audioEl.src = url;
+                audioEl.play().catch(() => useWebSpeech());
+            }
+        }
+
+        window.previewVoice = function() {
+            const text = document.getElementById("subtitleInput").value.trim()
+                || document.getElementById("promptInput").value.trim().split("\n")[0];
+            if (!text) {
+                showToast("Write a script or prompt first!", "warn");
+                return;
+            }
+            speakSmart(text, currentLang);
+            showToast(`Playing voice (${currentLang.toUpperCase()})...`);
+        };
+
+        // ============================================================
+        // 4. VIRAL IDEAS, DEMO GALLERY & ENHANCER
+        // ============================================================
+        const viralIdeas = [
+            { label: "🌧️ Rainy Neon Tokyo", text: "A lone traveler holding a transparent umbrella on a rain-soaked neon street in Tokyo at midnight, glowing reflections on wet asphalt." },
+            { label: "🏜️ Desert Sci-Fi", text: "A futuristic explorer walking across glowing purple desert dunes at twilight, twin moons rising in the cosmic sky." },
+            { label: "🔥 Bangla Motivation", text: "স্বপ্ন পূরণের পথে কখনো থেমে যেও না, প্রতিটি অন্ধকার রাতের পরই আসে এক নতুন সোনালি ভোর।" },
+            { label: "🚀 Space Voyage", text: "A sleek starship gliding past shimmering cyan nebulae and glowing asteroid rings in deep space." }
+        ];
+
+        const demos = [
+            {
+                title: "Tokyo Neon Rain (9:16)",
+                prompt: "A breathtaking cinematic night scene on a rain-soaked neon street in Tokyo, lone traveler under glowing cyan and violet signs, wet reflections, slow zoom-in.",
+                voiceover: "Some nights are meant for finding yourself under the neon rain.",
+                style: "cyberpunk", aspect: "9:16", lang: "en", duration: 15
+            },
+            {
+                title: "Cyberpunk Desert Journey (16:9)",
+                prompt: "A futuristic wanderer crossing glowing desert dunes at dusk, towering neon monoliths in the horizon, atmospheric drifting dust and warm cinematic flares.",
+                voiceover: "Across the silent sands of tomorrow, every step writes a new legend.",
+                style: "cinematic", aspect: "16:9", lang: "en", duration: 20
+            },
+            {
+                title: "Bangla Motivational Short (9:16)",
+                prompt: "সোনালি সূর্যোদয়ের পাহাড়ে দাঁড়িয়ে এক স্বপ্নবাজ তরুণ, চারপাশে মেঘ আর আলোর খেলা, অনুপ্রেরণামূলক সিনেমাটিক দৃশ্য।",
+                voiceover: "স্বপ্ন পূরণের পথে থেমে যেও না, তোমার সময় অবশ্যই আসবে।",
+                style: "anime", aspect: "9:16", lang: "bn", duration: 15
+            }
+        ];
+
         function renderViralChips() {
-            const container = document.getElementById("viralChips");
-            container.innerHTML = viralIdeas.map((idea, idx) => `
-                <button onclick="selectViralIdea(${idx})"
-                    class="text-xs px-3 py-1.5 rounded-full bg-studio-800/90 hover:bg-violet-600/30 border border-slate-700 hover:border-violet-400/60 text-slate-200 transition-all">
+            document.getElementById("viralChips").innerHTML = viralIdeas.map((idea, idx) => `
+                <button onclick="selectViralIdea(${idx})" class="text-xs px-3 py-1.5 rounded-full bg-studio-800/90 hover:bg-violet-600/30 border border-slate-700 hover:border-violet-400/60 text-slate-200 transition-all">
                     ${idea.label}
                 </button>
             `).join("");
         }
 
-        function selectViralIdea(idx) {
+        window.selectViralIdea = function(idx) {
             document.getElementById("promptInput").value = viralIdeas[idx].text;
-            showToast(i18n[currentLang].toastEnhanced);
-        }
+            showToast("Idea loaded!");
+        };
 
-        function enhancePrompt() {
+        window.useDemo = function(idx) {
+            const d = demos[idx];
+            document.getElementById("promptInput").value = d.prompt;
+            document.getElementById("subtitleInput").value = d.voiceover;
+            document.getElementById("artStyleSelect").value = d.style;
+            document.getElementById("aspectSelect").value = d.aspect;
+            document.getElementById("langSelect").value = d.lang;
+            document.getElementById("durationSlider").value = d.duration;
+            document.getElementById("durationValue").textContent = d.duration + "s";
+            changeLanguage(d.lang);
+            updateCanvasDimensions();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast(`Loaded "${d.title}"!`);
+        };
+
+        window.enhancePrompt = function() {
             const input = document.getElementById("promptInput");
             const raw = input.value.trim();
-            if (!raw) {
-                showToast(i18n[currentLang].toastEmpty, "warn");
-                return;
-            }
-            const styleKey = document.getElementById("artStyleSelect").value;
+            if (!raw) { showToast("Enter a prompt first!", "warn"); return; }
+            const style = document.getElementById("artStyleSelect").value;
             const aspect = document.getElementById("aspectSelect").value;
-            const modifier = styleModifiers[styleKey] || styleModifiers.cinematic;
-            const aspectTag = aspect === "9:16" ? "vertical 9:16 portrait composition for Shorts/Reels" : "widescreen 16:9 horizontal composition for YouTube";
+            input.value = `${raw}\n\n[Style & Camera]: ${style} lighting, volumetric atmospheric depth, smooth Ken Burns motion, anamorphic lens flare, ${aspect} ultra-crisp 4K composition.`;
+            showToast("Prompt enhanced with Magic Enhance!");
+        };
 
-            input.value = `${raw}\n\n[Style & Camera]: ${modifier}, smooth dynamic camera movement, ${aspectTag}, ultra-crisp 60fps masterpiece, rich atmospheric depth.`;
-            showToast(i18n[currentLang].toastEnhanced);
-        }
-
-        function copyPrompt() {
+        window.copyPrompt = function() {
             const text = document.getElementById("promptInput").value.trim();
-            if (!text) {
-                showToast(i18n[currentLang].toastEmpty, "warn");
-                return;
-            }
-            try {
-                const ta = document.createElement("textarea");
-                ta.value = text;
-                ta.style.position = "fixed";
-                ta.style.top = "-9999px";
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand("copy");
-                document.body.removeChild(ta);
-                showToast(i18n[currentLang].toastCopied);
-            } catch (e) {
-                if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast(i18n[currentLang].toastCopied));
-            }
-        }
+            if (!text) return;
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("Prompt copied!");
+        };
 
         // ============================================================
-        // 3. CHARACTER & BACKGROUND UPLOADS
+        // 5. CHARACTER UPLOADS
         // ============================================================
         const characters = {
             hero: { img: null, color: "#06b6d4", label: "Hero" },
             heroine: { img: null, color: "#d946ef", label: "Heroine" },
             side: { img: null, color: "#8b5cf6", label: "Side" }
         };
-        let customBgImg = null;
 
-        function handleCharacterUpload(role, event) {
+        window.handleCharacterUpload = function(role, event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
@@ -956,432 +1193,317 @@
                 const img = new Image();
                 img.onload = () => {
                     characters[role].img = img;
-                    const preview = document.getElementById(`preview-${role}`);
-                    preview.src = e.target.result;
-                    preview.classList.remove("hidden");
+                    const p = document.getElementById(`preview-${role}`);
+                    p.src = e.target.result;
+                    p.classList.remove("hidden");
                     document.getElementById(`placeholder-${role}`).classList.add("hidden");
                     document.getElementById(`clear-${role}`).classList.remove("hidden");
-                    drawPreviewFrame(0);
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
-        }
+        };
 
-        function clearCharacter(role) {
+        window.clearCharacter = function(role) {
             characters[role].img = null;
             document.getElementById(`upload-${role}`).value = "";
             document.getElementById(`preview-${role}`).classList.add("hidden");
-            document.getElementById(`preview-${role}`).src = "";
             document.getElementById(`placeholder-${role}`).classList.remove("hidden");
             document.getElementById(`clear-${role}`).classList.add("hidden");
-            drawPreviewFrame(0);
-        }
-
-        function handleBgUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => {
-                    customBgImg = img;
-                    document.getElementById("clearBgBtn").classList.remove("hidden");
-                    drawPreviewFrame(0);
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function clearBgImage() {
-            customBgImg = null;
-            document.getElementById("bgUploadInput").value = "";
-            document.getElementById("clearBgBtn").classList.add("hidden");
-            drawPreviewFrame(0);
-        }
+        };
 
         // ============================================================
-        // 4. CANVAS RENDERER & PROCEDURAL BACKGROUNDS
+        // 6. PROCEDURAL ANIMATED CANVAS ENGINE (Main Studio + 3 Demo Cards)
         // ============================================================
         const canvas = document.getElementById("studioCanvas");
         const ctx = canvas.getContext("2d");
 
-        const stylePalettes = {
-            cinematic: ["#0b132b", "#1c2541", "#3a506b", "#06b6d4"],
-            anime:     ["#1a1446", "#5c2b7b", "#e85d75", "#ffd166"],
-            pixar:     ["#0f2c59", "#1e6091", "#52b69a", "#f9c74f"],
-            realistic: ["#141e30", "#243b55", "#5f6c7b", "#f4a261"],
-            cyberpunk: ["#090218", "#2d0c59", "#00f5d4", "#f15bb5"],
-            horror:    ["#050708", "#101c1f", "#1e3236", "#9b2226"],
-            vintage:   ["#2b1d14", "#6b3e26", "#c47d3b", "#f4d35e"]
+        const themes = {
+            cinematic: { bg: ["#070d1f", "#14213d", "#1d3557"], glow: ["#06b6d4", "#f59e0b"], rain: false, badge: "CINEMATIC" },
+            cyberpunk: { bg: ["#080118", "#240046", "#3c096c"], glow: ["#00f5d4", "#f15bb5"], rain: true,  badge: "CYBERPUNK" },
+            anime:     { bg: ["#14103a", "#4a2574", "#b83b5e"], glow: ["#ffd166", "#ff6b6b"], rain: false, badge: "ANIME" },
+            moody:     { bg: ["#030507", "#0d1b1e", "#1b2a2f"], glow: ["#9b2226", "#38bdf8"], rain: true,  badge: "MOODY" }
         };
 
-        // Pre-generated particles for smooth animation
-        const particles = Array.from({ length: 42 }, (_, i) => ({
-            x: (i * 73) % 1000 / 1000,
-            y: (i * 137) % 1000 / 1000,
-            r: 1.5 + (i % 4),
-            s: 0.04 + (i % 5) * 0.015
+        const bokeh = Array.from({ length: 30 }, (_, i) => ({
+            x: ((i * 79) % 1000) / 1000, y: ((i * 151) % 1000) / 1000,
+            r: 4 + (i % 5) * 5, speed: 0.015 + (i % 4) * 0.008, phase: i * 0.7
+        }));
+        const raindrops = Array.from({ length: 75 }, (_, i) => ({
+            x: ((i * 97) % 1000) / 1000, y: ((i * 61) % 1000) / 1000,
+            len: 20 + (i % 4) * 12, speed: 0.48 + (i % 5) * 0.1
+        }));
+        const skyline = Array.from({ length: 16 }, (_, i) => ({
+            x: i / 16, w: 0.048 + (i % 3) * 0.016, h: 0.14 + ((i * 37) % 24) / 100
         }));
 
-        function updateCanvasDimensions() {
+        window.updateCanvasDimensions = function() {
             const aspect = document.getElementById("aspectSelect").value;
             if (aspect === "9:16") {
-                canvas.width = 720;
-                canvas.height = 1280;
-                canvas.classList.remove("max-w-full");
-                canvas.classList.add("max-w-[320px]");
+                canvas.width = 720; canvas.height = 1280;
+                canvas.className = "w-full max-w-[310px] rounded-lg shadow-2xl bg-black";
+            } else if (aspect === "16:9") {
+                canvas.width = 1280; canvas.height = 720;
+                canvas.className = "w-full max-w-full rounded-lg shadow-2xl bg-black";
             } else {
-                canvas.width = 1280;
-                canvas.height = 720;
-                canvas.classList.remove("max-w-[320px]");
-                canvas.classList.add("max-w-full");
+                canvas.width = 900; canvas.height = 900;
+                canvas.className = "w-full max-w-[360px] rounded-lg shadow-2xl bg-black";
             }
-            drawPreviewFrame(0);
+        };
+
+        function roundRect(c, x, y, w, h, r) {
+            c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y);
+            c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r);
+            c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
+            c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r);
+            c.quadraticCurveTo(x, y, x + r, y); c.closePath();
         }
 
-        function drawCoverImage(img, x, y, w, h) {
-            const imgRatio = img.width / img.height;
-            const targetRatio = w / h;
+        function drawCoverImage(c, img, x, y, w, h) {
+            const ir = img.width / img.height, tr = w / h;
             let sx = 0, sy = 0, sw = img.width, sh = img.height;
-            if (imgRatio > targetRatio) {
-                sw = img.height * targetRatio;
-                sx = (img.width - sw) / 2;
-            } else {
-                sh = img.width / targetRatio;
-                sy = (img.height - sh) / 2;
-            }
-            ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+            if (ir > tr) { sw = img.height * tr; sx = (img.width - sw) / 2; }
+            else { sh = img.width / tr; sy = (img.height - sh) / 2; }
+            c.drawImage(img, sx, sy, sw, sh, x, y, w, h);
         }
 
-        function drawSceneFrame(progress, sceneIndex, totalScenes) {
-            const w = canvas.width;
-            const h = canvas.height;
-            const style = document.getElementById("artStyleSelect").value;
-            const motion = document.getElementById("motionSelect").value;
-            const palette = stylePalettes[style] || stylePalettes.cinematic;
-
-            ctx.save();
-
-            // Apply Ken Burns / Motion transform to background
-            let scale = 1.0, tx = 0, ty = 0;
-            const t = progress;
-            if (motion === "zoomin") scale = 1 + 0.14 * t;
-            else if (motion === "zoomout") scale = 1.14 - 0.14 * t;
-            else if (motion === "pan") {
-                scale = 1.12;
-                tx = (sceneIndex % 2 === 0 ? -1 : 1) * (t - 0.5) * w * 0.08;
-            } else {
-                scale = 1.04 + Math.sin(t * Math.PI) * 0.1;
-                tx = Math.sin(t * Math.PI * 2 + sceneIndex) * w * 0.03;
-            }
-
-            ctx.translate(w / 2 + tx, h / 2 + ty);
-            ctx.scale(scale, scale);
-            ctx.translate(-w / 2, -h / 2);
-
-            if (customBgImg) {
-                drawCoverImage(customBgImg, 0, 0, w, h);
-                ctx.fillStyle = "rgba(5, 8, 20, 0.35)";
-                ctx.fillRect(0, 0, w, h);
-            } else {
-                // Rich animated procedural gradient background
-                const grad = ctx.createLinearGradient(0, 0, w, h);
-                const shift = (sceneIndex % 2 === 0) ? 0 : 1;
-                grad.addColorStop(0, palette[shift]);
-                grad.addColorStop(0.55, palette[1 + shift] || palette[1]);
-                grad.addColorStop(1, palette[0]);
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, w, h);
-
-                // Ambient glowing orbs
-                const orbX = w * (0.25 + 0.5 * Math.sin(progress * Math.PI + sceneIndex));
-                const orbY = h * (0.3 + 0.25 * Math.cos(progress * Math.PI));
-                const rad = ctx.createRadialGradient(orbX, orbY, 10, orbX, orbY, Math.max(w, h) * 0.55);
-                rad.addColorStop(0, palette[3] + "55");
-                rad.addColorStop(1, "transparent");
-                ctx.fillStyle = rad;
-                ctx.fillRect(0, 0, w, h);
-
-                // Animated particles (stars / rain / dust)
-                ctx.fillStyle = "rgba(255,255,255,0.6)";
-                particles.forEach(p => {
-                    const px = ((p.x + progress * p.s * 0.4) % 1) * w;
-                    const py = ((p.y + progress * (style === "cyberpunk" ? 0.65 : 0.22)) % 1) * h;
-                    if (style === "cyberpunk") {
-                        ctx.strokeStyle = palette[2] + "55";
-                        ctx.lineWidth = 1.5;
-                        ctx.beginPath();
-                        ctx.moveTo(px, py);
-                        ctx.lineTo(px, py + 18);
-                        ctx.stroke();
-                    } else {
-                        ctx.beginPath();
-                        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                });
-            }
-            ctx.restore();
-
-            // Subtle dark vignette
-            const vig = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.72);
-            vig.addColorStop(0, "transparent");
-            vig.addColorStop(1, "rgba(0,0,0,0.62)");
-            ctx.fillStyle = vig;
-            ctx.fillRect(0, 0, w, h);
-
-            // Top Brand / Scene pill
-            ctx.fillStyle = "rgba(0,0,0,0.45)";
-            roundRect(ctx, 28, 28, 175, 42, 21);
-            ctx.fill();
-            ctx.fillStyle = "#e2e8f0";
-            ctx.font = "bold 20px Inter, sans-serif";
-            ctx.textAlign = "left";
-            ctx.fillText(`SCENE ${sceneIndex + 1} / ${totalScenes}`, 48, 56);
-
-            // Composite active uploaded characters (Hero, Heroine, Side)
-            const activeChars = ["hero", "heroine", "side"].filter(role =>
-                characters[role].img && document.getElementById(`include-${role}`).checked
-            );
-
-            if (activeChars.length > 0) {
-                const count = activeChars.length;
-                const portraitSize = Math.min(
-                    w * (count === 1 ? 0.56 : count === 2 ? 0.40 : 0.28),
-                    h * 0.44
-                );
-                const gap = w * 0.04;
-                const totalRowW = count * portraitSize + (count - 1) * gap;
-                let startX = (w - totalRowW) / 2;
-                const centerY = h * 0.46;
-
-                activeChars.forEach((role, idx) => {
-                    const ch = characters[role];
-                    const name = document.getElementById(`name-${role}`).value.trim() || ch.label;
-                    const bob = Math.sin(progress * Math.PI * 2 + idx) * 8;
-                    const cx = startX + idx * (portraitSize + gap);
-                    const cy = centerY - portraitSize / 2 + bob;
-
-                    // Glow border
-                    ctx.save();
-                    ctx.shadowColor = ch.color;
-                    ctx.shadowBlur = 24;
-                    ctx.fillStyle = ch.color;
-                    roundRect(ctx, cx - 4, cy - 4, portraitSize + 8, portraitSize + 8, 28);
-                    ctx.fill();
-                    ctx.restore();
-
-                    // Clipped portrait image
-                    ctx.save();
-                    roundRect(ctx, cx, cy, portraitSize, portraitSize, 24);
-                    ctx.clip();
-                    drawCoverImage(ch.img, cx, cy, portraitSize, portraitSize);
-                    ctx.restore();
-
-                    // Character name tag
-                    const tagW = Math.min(portraitSize, 190);
-                    const tagX = cx + (portraitSize - tagW) / 2;
-                    const tagY = cy + portraitSize + 14;
-                    ctx.fillStyle = "rgba(11, 16, 33, 0.88)";
-                    roundRect(ctx, tagX, tagY, tagW, 38, 12);
-                    ctx.fill();
-                    ctx.strokeStyle = ch.color;
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
-                    ctx.fillStyle = "#ffffff";
-                    ctx.font = "bold 20px Inter, Hind Siliguri, Noto Sans Devanagari, Cairo, sans-serif";
-                    ctx.textAlign = "center";
-                    ctx.fillText(name, cx + portraitSize / 2, tagY + 26);
-                });
-            }
-
-            // Subtitle / Prompt caption overlay at bottom
-            const subtitle = document.getElementById("subtitleInput").value.trim()
-                || document.getElementById("promptInput").value.trim().split("\n")[0];
-            if (subtitle) {
-                const maxW = w * 0.84;
-                const lines = wrapText(ctx, subtitle.slice(0, 140), maxW, "bold 30px Inter, Hind Siliguri, Noto Sans Devanagari, Cairo, sans-serif");
-                const lineH = 40;
-                const boxH = lines.length * lineH + 34;
-                const boxY = h - boxH - 58;
-
-                ctx.fillStyle = "rgba(5, 8, 20, 0.72)";
-                roundRect(ctx, (w - maxW - 36) / 2, boxY, maxW + 36, boxH, 18);
-                ctx.fill();
-
-                ctx.font = "bold 30px Inter, Hind Siliguri, Noto Sans Devanagari, Cairo, sans-serif";
-                ctx.textAlign = "center";
-                ctx.fillStyle = "#fef08a";
-                lines.forEach((line, i) => {
-                    ctx.fillText(line, w / 2, boxY + 42 + i * lineH);
-                });
-            }
-
-            // Bottom progress bar
-            const globalP = (sceneIndex + progress) / totalScenes;
-            ctx.fillStyle = "rgba(255,255,255,0.2)";
-            ctx.fillRect(0, h - 10, w, 10);
-            ctx.fillStyle = "#06b6d4";
-            ctx.fillRect(0, h - 10, w * globalP, 10);
-        }
-
-        function drawPreviewFrame(p = 0.2) {
-            drawSceneFrame(p, 0, Number(document.getElementById("durationSelect").value || 2));
-        }
-
-        function roundRect(ctx, x, y, width, height, radius) {
-            ctx.beginPath();
-            ctx.moveTo(x + radius, y);
-            ctx.lineTo(x + width - radius, y);
-            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-            ctx.lineTo(x + width, y + height - radius);
-            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-            ctx.lineTo(x + radius, y + height);
-            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-            ctx.lineTo(x, y + radius);
-            ctx.quadraticCurveTo(x, y, x + radius, y);
-            ctx.closePath();
-        }
-
-        function wrapText(ctx, text, maxWidth, font) {
-            ctx.font = font;
+        function wrapText(c, text, maxW, font, maxLines = 3) {
+            c.font = font;
             const words = text.split(/\s+/);
             const lines = [];
             let line = "";
             for (const word of words) {
                 const test = line ? line + " " + word : word;
-                if (ctx.measureText(test).width > maxWidth && line) {
-                    lines.push(line);
-                    line = word;
-                    if (lines.length === 3) break;
-                } else {
-                    line = test;
-                }
+                if (c.measureText(test).width > maxW && line) {
+                    lines.push(line); line = word;
+                    if (lines.length === maxLines) break;
+                } else line = test;
             }
-            if (line && lines.length < 3) lines.push(line);
+            if (line && lines.length < maxLines) lines.push(line);
             return lines;
         }
 
-        // ============================================================
-        // 5. VIDEO RECORDING (MediaRecorder + Optional Web Speech TTS)
-        // ============================================================
-        let isRecording = false;
+        function drawProceduralScene(c, w, h, timeSec, styleKey, titleText, subText, showChars, isExporting, progress01) {
+            const theme = themes[styleKey] || themes.cinematic;
+            const t = isExporting ? progress01 : (Math.sin(timeSec * 0.35) * 0.5 + 0.5);
+            const scale = 1.03 + Math.sin(t * Math.PI) * 0.1;
 
-        async function generateVideo() {
-            if (isRecording) return;
-            const dict = i18n[currentLang];
-            const promptText = document.getElementById("promptInput").value.trim();
-            const subText = document.getElementById("subtitleInput").value.trim();
+            c.save();
+            c.translate(w / 2, h / 2);
+            c.scale(scale, scale);
+            c.translate(-w / 2, -h / 2);
 
-            if (!promptText && !subText) {
-                showToast(dict.toastEmpty, "warn");
-                return;
+            const grad = c.createLinearGradient(0, 0, w * 0.4, h);
+            grad.addColorStop(0, theme.bg[0]);
+            grad.addColorStop(0.55, theme.bg[1]);
+            grad.addColorStop(1, theme.bg[2]);
+            c.fillStyle = grad;
+            c.fillRect(-w * 0.1, -h * 0.1, w * 1.2, h * 1.2);
+
+            // Drifting flares
+            const f1x = w * (0.28 + 0.44 * Math.sin(timeSec * 0.32));
+            const f1y = h * (0.25 + 0.15 * Math.cos(timeSec * 0.27));
+            const r1 = c.createRadialGradient(f1x, f1y, 8, f1x, f1y, Math.max(w, h) * 0.52);
+            r1.addColorStop(0, theme.glow[0] + "66"); r1.addColorStop(1, "transparent");
+            c.fillStyle = r1; c.fillRect(0, 0, w, h);
+
+            const f2x = w * (0.72 - 0.38 * Math.sin(timeSec * 0.24));
+            const f2y = h * (0.72 + 0.12 * Math.sin(timeSec * 0.35));
+            const r2 = c.createRadialGradient(f2x, f2y, 8, f2x, f2y, Math.max(w, h) * 0.46);
+            r2.addColorStop(0, theme.glow[1] + "55"); r2.addColorStop(1, "transparent");
+            c.fillStyle = r2; c.fillRect(0, 0, w, h);
+
+            // Horizon skyline
+            const drift = (timeSec * 14) % w;
+            c.fillStyle = "rgba(4,7,18,0.72)";
+            skyline.forEach((b, idx) => {
+                const bx = ((b.x * w - drift * 0.35) % w + w) % w - b.w * w * 0.5;
+                const bh = b.h * h, by = h * 0.86 - bh;
+                c.fillRect(bx, by, b.w * w + 2, bh + h * 0.25);
+                if (styleKey === "cyberpunk" || styleKey === "cinematic") {
+                    c.fillStyle = (idx % 2 === 0 ? theme.glow[0] : theme.glow[1]) + "44";
+                    c.fillRect(bx + 6, by + 12, Math.max(4, b.w * w * 0.25), 5);
+                    c.fillStyle = "rgba(4,7,18,0.72)";
+                }
+            });
+
+            // Bokeh
+            bokeh.forEach((p, idx) => {
+                const px = ((p.x + Math.sin(timeSec * 0.4 + p.phase) * 0.04 + 1) % 1) * w;
+                const py = ((p.y - timeSec * p.speed) % 1 + 1) % 1 * h;
+                c.beginPath(); c.arc(px, py, p.r, 0, Math.PI * 2);
+                c.fillStyle = (idx % 2 === 0 ? theme.glow[0] : theme.glow[1]) + "44";
+                c.fill();
+            });
+
+            // Rain
+            if (theme.rain || (titleText || "").toLowerCase().includes("rain")) {
+                c.lineWidth = 1.4;
+                raindrops.forEach((d, idx) => {
+                    const rx = ((d.x - timeSec * 0.08) % 1 + 1) % 1 * w;
+                    const ry = ((d.y + timeSec * d.speed) % 1) * h;
+                    c.strokeStyle = idx % 3 === 0 ? `${theme.glow[0]}88` : "rgba(226,232,240,0.3)";
+                    c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 5, ry + d.len); c.stroke();
+                });
             }
+            c.restore();
+
+            // Vignette
+            const vig = c.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.28, w / 2, h / 2, Math.max(w, h) * 0.78);
+            vig.addColorStop(0, "transparent"); vig.addColorStop(1, "rgba(0,0,0,0.62)");
+            c.fillStyle = vig; c.fillRect(0, 0, w, h);
+
+            // Characters or Title
+            const activeChars = showChars ? ["hero", "heroine", "side"].filter(r => characters[r].img && document.getElementById(`include-${r}`).checked) : [];
+            if (activeChars.length > 0) {
+                const count = activeChars.length;
+                const size = Math.min(w * (count === 1 ? 0.52 : count === 2 ? 0.38 : 0.26), h * 0.44);
+                const gap = w * 0.04;
+                const startX = (w - (count * size + (count - 1) * gap)) / 2;
+                const cyBase = h * 0.45 - size / 2;
+                activeChars.forEach((role, idx) => {
+                    const ch = characters[role];
+                    const name = document.getElementById(`name-${role}`).value.trim() || ch.label;
+                    const cx = startX + idx * (size + gap);
+                    const cy = cyBase + Math.sin(timeSec * 1.6 + idx) * 8;
+                    c.save(); c.shadowColor = ch.color; c.shadowBlur = 24; c.fillStyle = ch.color;
+                    roundRect(c, cx - 4, cy - 4, size + 8, size + 8, 24); c.fill(); c.restore();
+                    c.save(); roundRect(c, cx, cy, size, size, 20); c.clip();
+                    drawCoverImage(c, ch.img, cx, cy, size, size); c.restore();
+                    c.fillStyle = "rgba(11,16,36,0.9)"; roundRect(c, cx + 10, cy + size + 12, size - 20, 34, 10); c.fill();
+                    c.strokeStyle = ch.color; c.lineWidth = 1.8; c.stroke();
+                    c.fillStyle = "#fff"; c.font = "bold 18px Inter, Hind Siliguri, sans-serif"; c.textAlign = "center";
+                    c.fillText(name, cx + size / 2, cy + size + 35);
+                });
+            } else if (titleText) {
+                const fs = Math.max(18, Math.round(w * 0.044));
+                const lines = wrapText(c, titleText.slice(0, 90), w * 0.82, `700 ${fs}px Inter, Hind Siliguri, Noto Sans Devanagari, Cairo, sans-serif`, 3);
+                c.save(); c.font = `700 ${fs}px Inter, Hind Siliguri, Noto Sans Devanagari, Cairo, sans-serif`;
+                c.textAlign = "center"; c.shadowColor = theme.glow[0]; c.shadowBlur = 16; c.fillStyle = "#f8fafc";
+                const sy = h * 0.44 - (lines.length * (fs + 8)) / 2;
+                lines.forEach((l, i) => c.fillText(l, w / 2, sy + i * (fs + 12)));
+                c.restore();
+            }
+
+            if (subText) {
+                const fs = Math.max(16, Math.round(w * 0.036));
+                const lines = wrapText(c, subText.slice(0, 160), w * 0.84, `bold ${fs}px Inter, Hind Siliguri, Noto Sans Devanagari, Cairo, sans-serif`, 3);
+                const bh = lines.length * (fs + 10) + 28, by = h - bh - 44;
+                c.fillStyle = "rgba(4,7,18,0.78)";
+                roundRect(c, w * 0.06, by, w * 0.88, bh, 16); c.fill();
+                c.strokeStyle = theme.glow[0] + "66"; c.lineWidth = 1.5; c.stroke();
+                c.font = `bold ${fs}px Inter, Hind Siliguri, Noto Sans Devanagari, Cairo, sans-serif`;
+                c.textAlign = "center"; c.fillStyle = "#fef08a";
+                lines.forEach((l, i) => c.fillText(l, w / 2, by + fs + 14 + i * (fs + 10)));
+            }
+
+            if (isExporting) {
+                c.fillStyle = "rgba(255,255,255,0.2)"; c.fillRect(0, h - 10, w, 10);
+                c.fillStyle = theme.glow[0]; c.fillRect(0, h - 10, w * progress01, 10);
+            }
+        }
+
+        // Main loop (studio + 3 animated demo cards)
+        let isRecording = false;
+        const startPerf = performance.now();
+        const demoCtxs = demos.map((_, i) => document.getElementById(`demoCanvas${i}`).getContext("2d"));
+
+        function animateAll(now) {
+            const tSec = (now - startPerf) / 1000;
+            if (!isRecording) {
+                const style = document.getElementById("artStyleSelect").value;
+                const rawP = document.getElementById("promptInput").value.trim().split("\n")[0] || "PromptMotion Studio";
+                const sub = document.getElementById("subtitleInput").value.trim();
+                drawProceduralScene(ctx, canvas.width, canvas.height, tSec, style, rawP, sub, true, false, 0);
+            }
+            demos.forEach((d, i) => {
+                drawProceduralScene(demoCtxs[i], 640, 400, tSec + i * 2, d.style, d.title, d.voiceover, false, false, 0);
+            });
+            requestAnimationFrame(animateAll);
+        }
+
+        // ============================================================
+        // 7. VIDEO GENERATION & EXPORT + AUTO SAVE TO HISTORY
+        // ============================================================
+        window.generateVideo = async function() {
+            if (isRecording) return;
+            const durationSec = Number(document.getElementById("durationSlider").value || 15);
+            const totalMs = durationSec * 1000;
+            const promptText = document.getElementById("promptInput").value.trim() || "Cinematic AI Video";
+            const voiceText = document.getElementById("subtitleInput").value.trim();
+            const style = document.getElementById("artStyleSelect").value;
+            const aspect = document.getElementById("aspectSelect").value;
 
             isRecording = true;
             const btn = document.getElementById("generateBtn");
             const btnText = document.getElementById("generateBtnText");
             const badge = document.getElementById("statusBadge");
-            const progressWrap = document.getElementById("progressWrap");
-            const progressBar = document.getElementById("progressBar");
-            const progressPercent = document.getElementById("progressPercent");
-            const exportSection = document.getElementById("exportSection");
+            const pWrap = document.getElementById("progressWrap");
+            const pBar = document.getElementById("progressBar");
+            const pPct = document.getElementById("progressPercent");
 
             btn.disabled = true;
-            btnText.textContent = dict.generatingBtn;
-            badge.textContent = dict.statusRecording;
+            btnText.textContent = i18n[currentLang].generatingBtn;
+            badge.textContent = i18n[currentLang].statusRecording;
             badge.className = "text-[11px] px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse";
-            progressWrap.classList.remove("hidden");
-            exportSection.classList.add("hidden");
+            pWrap.classList.remove("hidden");
+            document.getElementById("exportSection").classList.add("hidden");
 
-            const scenes = Number(document.getElementById("durationSelect").value || 2);
-            const totalDurationMs = scenes * 5000;
-
-            // Optional browser Web Speech API narration
-            if (document.getElementById("enableTTS").checked && "speechSynthesis" in window) {
-                const speakText = subText || promptText.slice(0, 140);
-                try {
-                    window.speechSynthesis.cancel();
-                    const utter = new SpeechSynthesisUtterance(speakText);
-                    const langMap = { en: "en-US", bn: "bn-BD", hi: "hi-IN", ar: "ar-SA", es: "es-ES", fr: "fr-FR" };
-                    utter.lang = langMap[currentLang] || "en-US";
-                    window.speechSynthesis.speak(utter);
-                } catch (e) {
-                    console.warn("TTS unavailable:", e);
-                }
+            // Speak narration if enabled
+            if (document.getElementById("enableTTS").checked) {
+                speakSmart(voiceText || promptText.split("\n")[0], currentLang);
             }
 
-            // Prepare MediaRecorder on canvas stream
+            // Save to user's Firestore history if logged in
+            saveProjectToHistory({
+                prompt: promptText,
+                voiceover: voiceText,
+                language: currentLang,
+                artStyle: style,
+                aspectRatio: aspect,
+                duration: durationSec
+            });
+
             const stream = canvas.captureStream(30);
-            let mimeType = "video/webm;codecs=vp9";
-            if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = "video/webm;codecs=vp8";
-            if (!MediaRecorder.isTypeSupported(mimeType)) mimeType = "video/webm";
-
-            let recorder;
-            try {
-                recorder = new MediaRecorder(stream, { mimeType });
-            } catch (e) {
-                recorder = new MediaRecorder(stream);
-            }
-
+            let mime = "video/webm;codecs=vp9";
+            if (!MediaRecorder.isTypeSupported(mime)) mime = "video/webm;codecs=vp8";
+            if (!MediaRecorder.isTypeSupported(mime)) mime = "video/webm";
+            const recorder = new MediaRecorder(stream, MediaRecorder.isTypeSupported(mime) ? { mimeType: mime } : undefined);
             const chunks = [];
-            recorder.ondataavailable = (e) => {
-                if (e.data && e.data.size > 0) chunks.push(e.data);
-            };
-
+            recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
             recorder.onstop = () => {
                 const blob = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
                 const url = URL.createObjectURL(blob);
-                const videoEl = document.getElementById("outputVideo");
-                const dl = document.getElementById("downloadLink");
-                videoEl.src = url;
-                dl.href = url;
-                dl.download = `promptmotion-${Date.now()}.webm`;
-
-                exportSection.classList.remove("hidden");
-                progressBar.style.width = "100%";
-                progressPercent.textContent = "100%";
-                btn.disabled = false;
-                btnText.textContent = dict.generateBtn;
-                badge.textContent = dict.statusDone;
+                document.getElementById("outputVideo").src = url;
+                document.getElementById("downloadLink").href = url;
+                document.getElementById("exportSection").classList.remove("hidden");
+                pBar.style.width = "100%"; pPct.textContent = "100%";
+                btn.disabled = false; btnText.textContent = i18n[currentLang].generateBtn;
+                badge.textContent = i18n[currentLang].statusDone;
                 badge.className = "text-[11px] px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
                 isRecording = false;
-                showToast(dict.toastDone);
+                showToast("Video generated & ready to download!");
             };
 
             recorder.start();
             const start = performance.now();
-
-            function tick(now) {
+            function recTick(now) {
                 const elapsed = now - start;
-                const overall = Math.min(elapsed / totalDurationMs, 1);
-                const sceneFloat = overall * scenes;
-                const sceneIndex = Math.min(Math.floor(sceneFloat), scenes - 1);
-                const sceneProgress = sceneIndex === scenes - 1 && overall === 1 ? 1 : (sceneFloat - sceneIndex);
-
-                drawSceneFrame(sceneProgress, sceneIndex, scenes);
-
-                const pct = Math.round(overall * 100);
-                progressBar.style.width = pct + "%";
-                progressPercent.textContent = pct + "%";
-
-                if (elapsed < totalDurationMs) {
-                    requestAnimationFrame(tick);
-                } else {
-                    recorder.stop();
-                }
+                const progress = Math.min(elapsed / totalMs, 1);
+                drawProceduralScene(ctx, canvas.width, canvas.height, elapsed / 1000, style, promptText.split("\n")[0], voiceText, true, true, progress);
+                const pct = Math.round(progress * 100);
+                pBar.style.width = pct + "%"; pPct.textContent = pct + "%";
+                if (elapsed < totalMs) requestAnimationFrame(recTick);
+                else recorder.stop();
             }
-
-            requestAnimationFrame(tick);
-        }
+            requestAnimationFrame(recTick);
+        };
 
         // ============================================================
-        // 6. TOAST & POLICY MODALS
+        // 8. TOAST & POLICY MODALS
         // ============================================================
         let toastTimer = null;
-        function showToast(msg, type = "ok") {
+        window.showToast = function(msg, type = "ok") {
             const toast = document.getElementById("toast");
             document.getElementById("toastMessage").textContent = msg;
             document.getElementById("toastIcon").className =
@@ -1392,75 +1514,53 @@
             toastTimer = setTimeout(() => {
                 toast.classList.add("opacity-0", "translate-y-4");
                 toast.classList.remove("opacity-100", "translate-y-0");
-            }, 2500);
-        }
+            }, 2600);
+        };
 
-        const infoContent = {
+        const infoPages = {
             about: {
                 title: "About PromptMotion Studio",
-                html: `
-                    <p><strong>PromptMotion Studio</strong> is a free, zero-backend AI prompt enhancer and browser-based video creator built for creators worldwide.</p>
-                    <p>Everything runs 100% client-side inside your browser—your prompts and uploaded character photos (Hero, Heroine, Side Character) never leave your device.</p>
-                `
+                html: `<p><strong>PromptMotion Studio</strong> is a free, zero-API-key AI prompt enhancer and browser-based video creator built for creators worldwide.</p>
+                       <p>All animations, character compositing, and video rendering run 100% client-side inside your browser using HTML5 Canvas and MediaRecorder.</p>`
             },
             privacy: {
                 title: "Privacy Policy",
-                html: `
-                    <p>We respect your privacy. PromptMotion Studio processes all images, text, and video rendering locally in your browser using HTML5 Canvas and MediaRecorder.</p>
-                    <p>This website may display third-party advertisements (such as Google AdSense) to keep the tool free. Ad providers may use cookies to serve relevant ads according to their own privacy policies.</p>
-                `
+                html: `<p>Your uploaded character photos never leave your device. If you choose to create an account or sign in as a Guest, only your project text metadata (prompt, style, voiceover script, timestamp) is stored in your private account history.</p>
+                       <p>This website displays non-intrusive ads (such as Google AdSense) to keep the tool free for everyone.</p>`
             },
             terms: {
                 title: "Terms & Conditions",
-                html: `
-                    <p>PromptMotion Studio is provided free of charge for personal and commercial content creation. You retain full responsibility for any photos, names, and scripts you use in your exported videos.</p>
-                    <p>Please follow the content guidelines and AI disclosure policies of YouTube, TikTok, Instagram, and Facebook when publishing.</p>
-                `
+                html: `<p>PromptMotion Studio is provided free of charge for personal and commercial content creation. Users are responsible for the rights to any photos, names, and scripts used in their videos.</p>`
             },
             contact: {
                 title: "Contact Us",
-                html: `
-                    <p>Have suggestions, bug reports, or partnership inquiries? Reach out via our feedback form below:</p>
-                    <form onsubmit="event.preventDefault(); closeInfoModal(); showToast('Message sent! Thank you.');" class="space-y-3 mt-3">
-                        <input required type="text" placeholder="Your Name" class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                        <input required type="email" placeholder="Your Email" class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                        <textarea required rows="3" placeholder="Your message..." class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></textarea>
-                        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-semibold text-sm">Send Message</button>
-                    </form>
-                `
+                html: `<p>Have questions or feature requests? Send us a message below:</p>
+                       <form onsubmit="event.preventDefault(); closeInfoModal(); showToast('Message sent! Thank you.');" class="space-y-3 mt-3">
+                           <input required type="text" placeholder="Your Name" class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                           <input required type="email" placeholder="Your Email" class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                           <textarea required rows="3" placeholder="Your message..." class="w-full bg-studio-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none"></textarea>
+                           <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-semibold text-sm">Send Message</button>
+                       </form>`
             }
         };
 
-        function openInfoModal(key) {
-            const page = infoContent[key];
-            if (!page) return;
-            document.getElementById("infoModalTitle").textContent = page.title;
-            document.getElementById("infoModalBody").innerHTML = page.html;
-            const modal = document.getElementById("infoModal");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        }
+        window.openInfoModal = function(key) {
+            const p = infoPages[key]; if (!p) return;
+            document.getElementById("infoModalTitle").textContent = p.title;
+            document.getElementById("infoModalBody").innerHTML = p.html;
+            const m = document.getElementById("infoModal");
+            m.classList.remove("hidden"); m.classList.add("flex");
+        };
+        window.closeInfoModal = function() {
+            const m = document.getElementById("infoModal");
+            m.classList.add("hidden"); m.classList.remove("flex");
+        };
 
-        function closeInfoModal() {
-            const modal = document.getElementById("infoModal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        }
-
-        document.getElementById("infoModal").addEventListener("click", (e) => {
-            if (e.target.id === "infoModal") closeInfoModal();
-        });
-
-        // Re-render preview when style or subtitle changes
-        ["artStyleSelect", "motionSelect", "durationSelect", "subtitleInput", "include-hero", "include-heroine", "include-side", "name-hero", "name-heroine", "name-side"].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.addEventListener("input", () => { if (!isRecording) drawPreviewFrame(0.25); });
-        });
-
-        // Init
+        // Initialize
         renderViralChips();
         changeLanguage("en");
         updateCanvasDimensions();
+        requestAnimationFrame(animateAll);
     </script>
 </body>
 </html>
